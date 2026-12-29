@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/cabinet.html", "destination": "/pages/cabinet", "permanent": true },
+    { "source": "/offer.html", "destination": "/pages/offer", "permanent": true },
+    { "source": "/privacy.html", "destination": "/pages/privacy", "permanent": true },
+    { "source": "/consent.html", "destination": "/pages/consent", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/cabinet", "destination": "/pages/cabinet.html" },
+    { "source": "/offer", "destination": "/pages/offer.html" },
+    { "source": "/privacy", "destination": "/pages/privacy.html" },
+    { "source": "/consent", "destination": "/pages/consent.html" },
+    { "source": "/sveden", "destination": "/sveden/common.html" }
+  ]
+}

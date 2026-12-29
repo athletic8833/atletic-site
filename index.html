@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <meta
+            name="description"
+            content="АНО ФОСК «Атлетик» — физкультурно-оздоровительный спортивный клуб в Ногинске | Богородске. Учебно-тренировочный процесс, спортивное развитие детей и взрослых, достижения и поддержка клуба."
+        />
+        <meta name="theme-color" id="site-theme-color" content="#080808" />
+        <link rel="icon" type="image/png" href="assets/images/logo.png" />
+        <link rel="apple-touch-icon" href="assets/images/logo.png" />
+        <link rel="canonical" href="https://спортшкола-атлетик.рф/" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="АНО ФОСК «Атлетик»" />
+        <meta property="og:locale" content="ru_RU" />
+        <meta property="og:url" content="https://спортшкола-атлетик.рф/" />
+        <meta property="og:title" content="АНО ФОСК «Атлетик» — спортивный клуб в Ногинске | Богородске" />
+        <meta
+            property="og:description"
+            content="Физкультурно-оздоровительный спортивный клуб «Атлетик»: учебно-тренировочный процесс, спортивное развитие и новые достижения."
+        />
+        <meta property="og:image" content="https://спортшкола-атлетик.рф/assets/images/hero-spartan.jpg" />
+        <meta property="og:image:alt" content="Спортивный клуб «Атлетик», Ногинск | Богородск" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="АНО ФОСК «Атлетик» — спортивный клуб в Ногинске | Богородске" />
+        <meta
+            name="twitter:description"
+            content="Физкультурно-оздоровительный спортивный клуб «Атлетик»: учебно-тренировочный процесс, спортивное развитие и новые достижения."
+        />
+        <meta name="twitter:image" content="https://спортшкола-атлетик.рф/assets/images/hero-spartan.jpg" />
+
+        <title>АНО ФОСК «Атлетик» — Ногинск | Богородск</title>
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <script src="assets/js/script.js" defer></script>
+    </head>
+
+    <body>
+        <div class="top-bar">
+            <div class="container top-bar-inner">
+                <div class="top-bar-contacts">
+                    <span>г. Ногинск | Богородск, ул. Индустриальная, д. 41В</span>
+                    <a href="tel:+79199938833">+7 (919) 993-88-33</a>
+                </div>
+
+                <div class="top-bar-actions">
+                    <div class="header-accessibility">
+                        <button
+                            class="header-access-button"
+                            id="accessibility-toggle"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="accessibility-panel"
+                            aria-label="Версия для слабовидящих"
+                        >
+                            <span aria-hidden="true">👁</span>
+                            <span class="header-access-label">Версия для слабовидящих</span>
+                        </button>
+                        <div
+                            class="accessibility-panel"
+                            id="accessibility-panel"
+                            role="region"
+                            aria-label="Настройки отображения"
+                            aria-hidden="true"
+                            hidden
+                        >
+                            <div class="accessibility-panel-inner">
+                                <strong>Настройки отображения</strong>
+                                <button type="button" data-access="font-large" aria-pressed="false">
+                                    Увеличить шрифт
+                                </button>
+                                <button type="button" data-access="hide-images" aria-pressed="false">
+                                    Скрыть изображения
+                                </button>
+                                <button type="button" data-access="contrast-dark" aria-pressed="false">
+                                    Высокая контрастность
+                                </button>
+                                <button type="button" data-access="contrast-light" aria-pressed="false">
+                                    Светлая контрастность
+                                </button>
+                                <button type="button" data-access="reset">Сбросить настройки</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        class="theme-toggle"
+                        id="theme-toggle"
+                        type="button"
+                        aria-label="Включить светлую тему"
+                        aria-pressed="false"
+                    >
+                        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                        <span class="theme-toggle-label">Светлая тема</span>
+                    </button>
+
+                    <a href="pages/cabinet.html" class="topbar-cabinet">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="header" id="top">
+            <div class="container header-inner">
+                <a href="#top" class="logo" aria-label="Атлетик — на главную">
+                    <img src="./assets/images/logo.png?v=2" alt="Атлетик — спортклуб Ногинск | Богородск" class="logo-image" />
+                    <span class="logo-text">
+                        <strong>АНО ФОСК «АТЛЕТИК»</strong>
+                        <small>Ногинск | Богородск</small>
+                    </span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="main-nav"
+                >
+                    <span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+
+                <nav class="nav" id="main-nav">
+                    <a href="#news">Новости</a>
+                    <a href="#about">О клубе</a>
+                    <a href="#directions">Направления</a>
+                    <a href="#gallery">Наш зал</a>
+                    <a href="#partners">Партнёры</a>
+                    <a href="#support">Реквизиты и поддержка</a>
+
+                    <div class="dropdown" id="education-dropdown">
+                        <button
+                            type="button"
+                            class="dropdown-toggle"
+                            id="education-toggle"
+                            data-target="#documents"
+                            aria-expanded="false"
+                            aria-controls="education-menu"
+                        >
+                            Сведения об образовательной деятельности
+                        </button>
+                        <div class="dropdown-menu" id="education-menu">
+                            <a href="sveden/common.html">Основные сведения</a>
+                            <a href="sveden/struct.html">Структура и органы управления</a>
+                            <a href="sveden/document.html">Документы</a>
+                            <a href="sveden/education.html">Образование</a>
+                            <a href="sveden/managers.html">Руководство</a>
+                            <a href="sveden/employees.html">Педагогический состав</a>
+                            <a href="sveden/objects.html">Материально-техническое обеспечение и оснащённость</a>
+                            <a href="sveden/paid.html">Платные образовательные услуги</a>
+                            <a href="sveden/budget.html">Финансово-хозяйственная деятельность</a>
+                            <a href="sveden/vacant.html">Вакантные места для приёма (перевода)</a>
+                            <a href="sveden/grants.html">Стипендии и меры поддержки обучающихся</a>
+                            <a href="sveden/inter.html">Международное сотрудничество</a>
+                            <a href="sveden/catering.html">Организация питания в образовательной организации</a>
+                            <a href="sveden/accessible.html">Доступная среда</a>
+                        </div>
+                    </div>
+
+                    <a href="#contacts">Контакты</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="#contacts" class="header-button">Связаться</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- ГЛАВНЫЙ ЭКРАН -->
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="container hero-content">
+                    <div class="hero-label">
+                        <span class="red-dot"></span>
+                        НОГИНСК | БОГОРОДСК · СПОРТ И РАЗВИТИЕ
+                    </div>
+
+                    <h1>
+                        СИЛА В ДВИЖЕНИИ.<br />
+                        <span>ХАРАКТЕР В СПОРТЕ.</span>
+                    </h1>
+
+                    <p>
+                        Физкультурно-оздоровительный спортивный клуб «Атлетик» — пространство для учебно-тренировочного
+                        процесса, развития и новых достижений.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#directions" class="button button-red">Наши направления</a>
+                        <a href="#about" class="button button-outline">О клубе</a>
+                    </div>
+
+                    <div class="hero-bottom">
+                        <span>СПОРТ</span>
+                        <span>ДИСЦИПЛИНА · РАЗВИТИЕ · РЕЗУЛЬТАТ</span>
+                    </div>
+                </div>
+
+                <img
+                    class="hero-image"
+                    src="assets/images/hero-spartan.jpg"
+                    alt="Спортивный клуб «Атлетик» — сила, техника, характер"
+                    fetchpriority="high"
+                    decoding="async"
+                />
+            </section>
+
+            <!-- БЕГУЩАЯ СТРОКА -->
+            <div class="ticker">
+                <div class="ticker-track">
+                    <div class="ticker-group">
+                        <span>АТЛЕТИК</span><i>✳</i>
+                        <span>НОГИНСК | БОГОРОДСК</span><i>✳</i>
+                        <span>ДВИЖЕНИЕ</span><i>✳</i>
+                        <span>РАЗВИТИЕ</span><i>✳</i>
+                        <span>РЕЗУЛЬТАТ</span><i>✳</i>
+                        <span>СИЛА</span><i>✳</i>
+                        <span>ТЕХНИКА</span><i>✳</i>
+                        <span>ХАРАКТЕР</span><i>✳</i>
+                        <span>АТЛЕТИК</span><i>✳</i>
+                        <span>НОГИНСК | БОГОРОДСК</span><i>✳</i>
+                        <span>ДВИЖЕНИЕ</span><i>✳</i>
+                        <span>РАЗВИТИЕ</span><i>✳</i>
+                        <span>РЕЗУЛЬТАТ</span><i>✳</i>
+                        <span>СИЛА</span><i>✳</i>
+                        <span>ТЕХНИКА</span><i>✳</i>
+                        <span>ХАРАКТЕР</span><i>✳</i>
+                    </div>
+                    <div class="ticker-group" aria-hidden="true">
+                        <span>АТЛЕТИК</span><i>✳</i>
+                        <span>НОГИНСК | БОГОРОДСК</span><i>✳</i>
+                        <span>ДВИЖЕНИЕ</span><i>✳</i>
+                        <span>РАЗВИТИЕ</span><i>✳</i>
+                        <span>РЕЗУЛЬТАТ</span><i>✳</i>
+                        <span>СИЛА</span><i>✳</i>
+                        <span>ТЕХНИКА</span><i>✳</i>
+                        <span>ХАРАКТЕР</span><i>✳</i>
+                        <span>АТЛЕТИК</span><i>✳</i>
+                        <span>НОГИНСК | БОГОРОДСК</span><i>✳</i>
+                        <span>ДВИЖЕНИЕ</span><i>✳</i>
+                        <span>РАЗВИТИЕ</span><i>✳</i>
+                        <span>РЕЗУЛЬТАТ</span><i>✳</i>
+                        <span>СИЛА</span><i>✳</i>
+                        <span>ТЕХНИКА</span><i>✳</i>
+                        <span>ХАРАКТЕР</span><i>✳</i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- НОВОСТИ КЛУБА -->
+            <section class="section news-section" id="news">
+                <div class="container">
+                    <div class="section-top news-header-row">
+                        <div>
+                            <div class="section-label">01 — ЛЕНТА КЛУБА</div>
+                            <h2>Новости <span>ФОСК «Атлетик».</span></h2>
+                        </div>
+
+                        <button type="button" class="button button-red news-add-trigger" id="news-open-modal" hidden>
+                            + Добавить новость
+                        </button>
+                    </div>
+
+                    <div class="news-grid" id="news-list" aria-live="polite"></div>
+                    <p class="news-empty" id="news-empty" hidden>Пока нет опубликованных новостей.</p>
+                </div>
+            </section>
+
+            <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ НОВОСТИ -->
+            <div class="news-modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" hidden>
+                <div class="news-modal-backdrop" data-news-close></div>
+                <div class="news-modal-dialog">
+                    <div class="news-modal-head">
+                        <h3 id="news-modal-title">Новая публикация</h3>
+                        <button type="button" class="news-modal-close" data-news-close aria-label="Закрыть окно">×</button>
+                    </div>
+
+                    <form class="news-form" id="news-form">
+                        <label>
+                            <span>Заголовок</span>
+                            <input type="text" id="news-title" name="title" placeholder="Например: Итоги открытого ковра" required />
+                        </label>
+
+                        <label>
+                            <span>Дата</span>
+                            <input type="date" id="news-date" name="date" required />
+                        </label>
+
+                        <label>
+                            <span>Текст новости</span>
+                            <textarea
+                                id="news-text"
+                                name="text"
+                                rows="4"
+                                placeholder="Коротко о событии, времени или результате..."
+                                required
+                            ></textarea>
+                        </label>
+
+                        <div class="news-upload-field">
+                            <span>Фотография новости (необязательно)</span>
+                            <div class="news-dropzone" id="news-dropzone" tabindex="0" role="button" aria-label="Загрузить фото из галереи или перетащить файл">
+                                <input type="file" id="news-image-file" name="imageFile" accept="image/*" hidden />
+                                <div class="news-dropzone-empty" id="news-dropzone-empty">
+                                    <strong>Перетащите фото сюда или выберите из галереи</strong>
+                                    <small>JPG, PNG, WEBP — до 5 МБ</small>
+                                    <button type="button" class="button button-outline news-pick-btn" id="news-pick-file">
+                                        Выбрать из галереи
+                                    </button>
+                                </div>
+                                <div class="news-preview" id="news-preview" hidden>
+                                    <img id="news-preview-img" alt="Предпросмотр новости" />
+                                    <button type="button" class="news-delete-btn news-remove-image" id="news-remove-image">
+                                        Убрать фото
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="news-form-actions">
+                            <button type="button" class="button button-outline news-cancel-btn" data-news-close>Отмена</button>
+                            <button type="submit" class="button button-red">Опубликовать</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- О КЛУБЕ -->
+            <section class="section about" id="about">
+                <div class="container about-grid">
+                    <div class="about-media">
+                        <div class="about-image">
+                            <img
+                                src="assets/images/gym-hall-2.webp"
+                                alt="Зал и спортивное пространство ФОСК «Атлетик»"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                        <div class="about-caption">
+                            <span>ФОСК «АТЛЕТИК»</span>
+                            <span>НОГИНСК | БОГОРОДСК</span>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <div class="section-label">02 — О НАШЕМ КЛУБЕ</div>
+                        <p class="foundation-year">АНО ФОСК «АТЛЕТИК» · ОСНОВАН В 2024 ГОДУ</p>
+
+                        <h2>
+                            Больше, чем<br />
+                            <span>просто спорт.</span>
+                        </h2>
+
+                        <p>
+                            АНО ФОСК «Атлетик» — спортивный клуб, созданный людьми, которые искренне любят спорт и верят
+                            в его силу менять жизнь к лучшему.
+                        </p>
+
+                        <p>
+                            Наша команда каждый день вкладывает силы, знания и душу в развитие клуба. Мы поддерживаем
+                            друг друга, помогаем спортсменам раскрывать потенциал, учим дисциплине, уважению и работе на
+                            общий результат. Мы гордимся каждым шагом наших воспитанников и продолжаем расти вместе с
+                            ними.
+                        </p>
+
+                        <a href="#contacts" class="text-link">Узнать больше</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- НАПРАВЛЕНИЯ -->
+            <section class="section directions" id="directions">
+                <div class="container">
+                    <div class="section-top">
+                        <div>
+                            <div class="section-label">03 — ЧТО МЫ ПРЕДЛАГАЕМ</div>
+                            <h2>Движение — это <span>возможности.</span></h2>
+                        </div>
+
+                        <p>Спортивная среда для тех, кто хочет становиться сильнее и увереннее.</p>
+                    </div>
+
+                    <div class="direction-grid">
+                        <article class="direction-card">
+                            <span class="direction-number">01</span>
+                            <div class="direction-icon">↗</div>
+                            <h3>Физическая активность</h3>
+                            <p>Регулярные занятия для поддержания активности и хорошей физической формы.</p>
+                        </article>
+
+                        <article class="direction-card direction-card-red">
+                            <span class="direction-number">02</span>
+                            <div class="direction-icon">✳</div>
+                            <h3>Спорт для детей</h3>
+                            <p>
+                                Вид спорта: спортивная борьба. Регулярные занятия:
+                                1) спортивная борьба греко-римского стиля; 2) общая физическая подготовка
+                                с элементами акробатики и единоборств.
+                            </p>
+                        </article>
+
+                        <article class="direction-card">
+                            <span class="direction-number">03</span>
+                            <div class="direction-icon">⌁</div>
+                            <h3>Развитие и результат</h3>
+                            <p>Постепенное движение к собственным целям и новым спортивным достижениям.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- НАШ ЗАЛ -->
+            <section class="section gym-gallery" id="gallery">
+                <div class="container">
+                    <div class="section-top">
+                        <div>
+                            <div class="section-label">04 — НАША ИНФРАСТРУКТУРА</div>
+                            <h2>Пространство для <span>результата.</span></h2>
+                        </div>
+
+                        <p>Место, где проходит учебно-тренировочный процесс, становясь частью повседневной жизни.</p>
+                    </div>
+
+                    <div class="gym-photo">
+                        <img
+                            src="assets/images/gym-hall-1.webp"
+                            alt="Зал ФОСК «Атлетик»"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </div>
+
+                    <div class="gallery-caption">
+                        <span>ФОСК «АТЛЕТИК»</span>
+                        <span>НОГИНСК | БОГОРОДСК</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- СПОРТ ДЛЯ ДЕТЕЙ -->
+            <section class="section children-section">
+                <div class="container children-grid">
+                    <div class="children-content">
+                        <div class="section-label">05 — СПОРТ ДЛЯ ДЕТЕЙ И ЮНОШЕЙ</div>
+
+                        <h2>
+                            Первые шаги<br />
+                            к <span>большим целям.</span>
+                        </h2>
+
+                        <p>
+                            Спорт помогает молодому поколению развиваться, становиться увереннее, учиться работать в команде и
+                            добиваться поставленных целей.
+                        </p>
+
+                        <a href="#contacts" class="button button-red">Связаться с нами</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРИНЦИПЫ -->
+            <section class="section values">
+                <div class="container">
+                    <div class="section-label">06 — НАШИ ПРИНЦИПЫ</div>
+                    <h2>Формируем <span>характер.</span></h2>
+
+                    <div class="values-list">
+                        <div class="value-item">
+                            <span>01</span>
+                            <h3>Дисциплина</h3>
+                            <p>На пути к победам.</p>
+                        </div>
+
+                        <div class="value-item">
+                            <span>02</span>
+                            <h3>Развитие</h3>
+                            <p>Каждый тренировочный процесс — возможность стать лучше.</p>
+                        </div>
+
+                        <div class="value-item">
+                            <span>03</span>
+                            <h3>Настойчивость</h3>
+                            <p>Движение вперёд даже тогда, когда непросто.</p>
+                        </div>
+
+                        <div class="value-item">
+                            <span>04</span>
+                            <h3>В единстве:</h3>
+                            <p>Поддержка, взаимодействие и общие спортивные достижения.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПАРТНЁРЫ -->
+            <section class="section partners-section" id="partners">
+                <div class="container">
+                    <div class="section-top">
+                        <div>
+                            <div class="section-label">07 — НАШИ ПАРТНЁРЫ</div>
+                            <h2>Высокие результаты — <span>вместе.</span></h2>
+                        </div>
+                        <p>Сотрудничество, которое помогает спортсменам развиваться и двигаться вперёд.</p>
+                    </div>
+
+                    <article class="partner-card">
+                        <div class="partner-copy partner-copy-heading">
+                            <span class="section-label">ОФИЦИАЛЬНОЕ ПАРТНЁРСТВО</span>
+                            <h3>Экипировочный центр ФСБР и PWL</h3>
+                        </div>
+                        <div class="partner-mark partner-mark-image">
+                            <img
+                                src="assets/images/fsbr-pwl-badge.jpg"
+                                alt="Знак партнёрства ФСБР и PWL"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="partner-copy">
+                            <p>
+                                Сертификат подтверждает, что спортивный клуб «Атлетик» (Ногинск | Богородск) является
+                                официальным партнёром Экипировочного центра ФСБР и PWL. Дата выдачи сертификата —
+                                11.09.2026.
+                            </p>
+                            <a
+                                class="button button-red"
+                                href="assets/docs/certificate-fsbr-pwl.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Открыть сертификат (PDF)</a
+                            >
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- РЕКВИЗИТЫ И ПОДДЕРЖКА КЛУБА -->
+            <section class="section support-section" id="support">
+                <div class="container">
+                    <div class="section-label">08 — ПОДДЕРЖКА КЛУБА</div>
+                    <h2>Содействие по развитию физической культуры и <span>спорта.</span></h2>
+                    <p class="support-intro">
+                        АНО ФОСК «АТЛЕТИК» принимает добровольные взносы, пожертвования и спонсорскую поддержку. Все
+                        поступления направляются на уставные цели организации и развитие спортивной деятельности.
+                    </p>
+
+                    <div class="requisites-layout">
+                        <div class="requisites-card">
+                            <h3>Банковские реквизиты</h3>
+                            <dl class="requisites-list">
+                                <div>
+                                    <dt>Наименование</dt>
+                                    <dd>АНО ФОСК «АТЛЕТИК»</dd>
+                                </div>
+                                <div>
+                                    <dt>ИНН</dt>
+                                    <dd>5031157970</dd>
+                                </div>
+                                <div>
+                                    <dt>КПП</dt>
+                                    <dd>503101001</dd>
+                                </div>
+                                <div>
+                                    <dt>ОГРН</dt>
+                                    <dd>1245000101796</dd>
+                                </div>
+                                <div>
+                                    <dt>Расчётный счёт</dt>
+                                    <dd>40703810640000401803</dd>
+                                </div>
+                                <div>
+                                    <dt>Банк</dt>
+                                    <dd>ПАО Сбербанк</dd>
+                                </div>
+                                <div>
+                                    <dt>БИК банка</dt>
+                                    <dd>044525225</dd>
+                                </div>
+                                <div>
+                                    <dt>Корреспондентский счёт</dt>
+                                    <dd>30101810400000000225</dd>
+                                </div>
+                                <div>
+                                    <dt>ИНН банка</dt>
+                                    <dd>7707083893</dd>
+                                </div>
+                                <div>
+                                    <dt>КПП банка</dt>
+                                    <dd>773643002</dd>
+                                </div>
+                            </dl>
+                            <p class="payment-note">
+                                В назначении платежа укажите: «Добровольное пожертвование на уставную деятельность АНО
+                                ФОСК „АТЛЕТИК“».
+                            </p>
+                        </div>
+
+                        <div class="donation-card">
+                            <h3>Добровольные взносы и пожертвования</h3>
+                            <p>
+                                Поддержка помогает приобретать спортивный инвентарь, улучшать условия
+                                учебно-тренировочного процесса и создавать новые возможности для спортсменов.
+                            </p>
+                            <img
+                                class="donation-qr"
+                                src="assets/images/donation-qr.jpg"
+                                alt="QR-код для добровольной поддержки клуба"
+                                loading="lazy"
+                            />
+                            <span class="qr-caption">QR-код</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- СВЕДЕНИЯ ОБ ОБРАЗОВАТЕЛЬНОЙ ОРГАНИЗАЦИИ -->
+            <section class="section documents" id="documents">
+                <div class="container">
+                    <div class="section-label">09 — ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ</div>
+                    <h2>Сведения об <span>образовательной деятельности.</span></h2>
+                    <p class="documents-intro">
+                        Информация об организации и её деятельности. Разделы будут наполняться актуальными документами и
+                        сведениями.
+                    </p>
+
+                    <div class="documents-grid">
+                        <a href="sveden/common.html" class="document-link"
+                            ><span>01</span><strong>Основные сведения</strong><b>↗</b></a
+                        >
+                        <a href="sveden/struct.html" class="document-link"
+                            ><span>02</span><strong>Структура и органы управления</strong><b>↗</b></a
+                        >
+                        <a href="sveden/document.html" class="document-link"
+                            ><span>03</span><strong>Документы</strong><b>↗</b></a
+                        >
+                        <a href="sveden/education.html" class="document-link"
+                            ><span>04</span><strong>Образование</strong><b>↗</b></a
+                        >
+                        <a href="sveden/managers.html" class="document-link"
+                            ><span>05</span><strong>Руководство</strong><b>↗</b></a
+                        >
+                        <a href="sveden/employees.html" class="document-link"
+                            ><span>06</span><strong>Педагогический состав</strong><b>↗</b></a
+                        >
+                        <a href="sveden/objects.html" class="document-link"
+                            ><span>07</span><strong>Материально-техническое обеспечение и оснащённость</strong
+                            ><b>↗</b></a
+                        >
+                        <a href="sveden/paid.html" class="document-link"
+                            ><span>08</span><strong>Платные образовательные услуги</strong><b>↗</b></a
+                        >
+                        <a href="sveden/budget.html" class="document-link"
+                            ><span>09</span><strong>Финансово-хозяйственная деятельность</strong><b>↗</b></a
+                        >
+                        <a href="sveden/vacant.html" class="document-link"
+                            ><span>10</span><strong>Вакантные места для приёма (перевода)</strong><b>↗</b></a
+                        >
+                        <a href="sveden/grants.html" class="document-link"
+                            ><span>11</span><strong>Стипендии и меры поддержки обучающихся</strong><b>↗</b></a
+                        >
+                        <a href="sveden/inter.html" class="document-link"
+                            ><span>12</span><strong>Международное сотрудничество</strong><b>↗</b></a
+                        >
+                        <a href="sveden/catering.html" class="document-link"
+                            ><span>13</span><strong>Организация питания в образовательной организации</strong
+                            ><b>↗</b></a
+                        >
+                        <a href="sveden/accessible.html" class="document-link"
+                            ><span>14</span><strong>Доступная среда</strong><b>↗</b></a
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- ЛИЧНЫЙ КАБИНЕТ -->
+            <section class="section cabinet">
+                <div class="container cabinet-inner">
+                    <div>
+                        <div class="section-label">10 — ЛИЧНЫЙ КАБИНЕТ</div>
+
+                        <h2>
+                            Всё важное<br />
+                            <span>в одном месте.</span>
+                        </h2>
+
+                        <p>В будущем здесь можно будет разместить личный кабинет посетителя.</p>
+                    </div>
+
+                    <a href="pages/cabinet.html" class="button button-light">Перейти в кабинет</a>
+                </div>
+            </section>
+
+            <!-- КОНТАКТЫ И КАРТА -->
+            <section class="section contacts-section" id="contacts">
+                <div class="container">
+                    <div class="section-label">11 — КАК НАС НАЙТИ</div>
+                    <h2>Контакты <span>клуба.</span></h2>
+
+                    <div class="contacts-grid">
+                        <div class="contacts-info">
+                            <div class="contact-item">
+                                <span class="contact-label">НАШ АДРЕС</span>
+                                <p>
+                                    Московская область,<br />
+                                    г. Ногинск | Богородск,<br />
+                                    ул. Индустриальная, д. 41В
+                                </p>
+                            </div>
+
+                            <div class="contact-item">
+                                <span class="contact-label">ТЕЛЕФОН</span>
+                                <a href="tel:+79199938833">+7 (919) 993-88-33</a>
+                            </div>
+
+                            <div class="contact-item">
+                                <span class="contact-label">ЭЛЕКТРОННАЯ ПОЧТА</span>
+                                <a href="mailto:athletic_sports_club@bk.ru">athletic_sports_club@bk.ru</a>
+                            </div>
+
+                            <div class="contact-item social-contact-item">
+                                <span class="contact-label">МЫ В СОЦИАЛЬНЫХ СЕТЯХ</span>
+                                <div class="social-links">
+                                    <a
+                                        href="https://max.ru/u/f9LHodD0cOK5yE9o4oc0GiQ4f1gjTeHSSIJqxn87KKwQkncwGpJqTx0btwM"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        >МАХ</a
+                                    >
+                                    <a href="https://t.me/Athletic_wrest" target="_blank" rel="noopener noreferrer"
+                                        >Telegram</a
+                                    >
+                                    <a href="https://wa.me/79199938833" target="_blank" rel="noopener noreferrer"
+                                        >WhatsApp</a
+                                    >
+                                    <a href="https://vk.ru/athleticsportclub" target="_blank" rel="noopener noreferrer"
+                                        >ВКонтакте</a
+                                    >
+                                </div>
+                            </div>
+
+                            <a
+                                href="https://yandex.ru/maps/?text=Московская%20область%2C%20Ногинск%2C%20улица%20Индустриальная%2C%2041В"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="button button-red contact-map-button"
+                            >
+                                Построить маршрут
+                            </a>
+                        </div>
+
+                        <div class="contacts-map">
+                            <iframe
+                                data-src="https://yandex.ru/map-widget/v1/?text=Московская%20область%2C%20Ногинск%2C%20улица%20Индустриальная%2C%2041В&z=16"
+                                width="100%"
+                                height="100%"
+                                frameborder="0"
+                                loading="lazy"
+                                title="Карта расположения ФОСК Атлетик"
+                                referrerpolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ПОДВАЛ -->
+        <footer class="footer" id="footer">
+            <div class="container">
+                <div class="footer-main">
+                    <div class="footer-brand">
+                        <a href="#top" class="logo logo-footer" aria-label="Атлетик — на главную">
+                            <img
+                                src="./assets/images/logo.png?v=2"
+                                alt="Атлетик — спортклуб Ногинск | Богородск"
+                                class="site-logo site-logo-footer"
+                            />
+                            <span class="logo-text">
+                                <strong>АНО ФОСК «АТЛЕТИК»</strong>
+                                <small>Ногинск | Богородск</small>
+                            </span>
+                        </a>
+
+                        <p class="legal-name">
+                            Автономная некоммерческая организация «Физкультурно-оздоровительный спортивный клуб
+                            „Атлетик“» (сокращённое наименование: АНО ФОСК «Атлетик»).
+                        </p>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>НАВИГАЦИЯ</h4>
+                        <a href="#news">Новости</a>
+                        <a href="#about">О клубе</a>
+                        <a href="#directions">Направления</a>
+                        <a href="#gallery">Наш зал</a>
+                        <a href="#partners">Партнёры</a>
+                        <a href="#support">Реквизиты и поддержка</a>
+                        <a href="sveden/common.html">Сведения об образовательной деятельности</a>
+                        <a href="pages/privacy.html">Политика конфиденциальности</a>
+                        <a href="pages/offer.html">Публичная оферта</a>
+                        <a href="pages/consent.html">Согласие на обработку ПД</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>КОНТАКТЫ</h4>
+                        <p>Московская область, г. Ногинск | Богородск, ул. Индустриальная, д. 41В</p>
+                        <a href="tel:+79199938833">+7 (919) 993-88-33</a>
+                        <a href="mailto:athletic_sports_club@bk.ru">athletic_sports_club@bk.ru</a>
+                        <div class="footer-social-links">
+                            <a
+                                href="https://max.ru/u/f9LHodD0cOK5yE9o4oc0GiQ4f1gjTeHSSIJqxn87KKwQkncwGpJqTx0btwM"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >МАХ</a
+                            >
+                            <a href="https://t.me/Athletic_wrest" target="_blank" rel="noopener noreferrer">Telegram</a>
+                            <a href="https://wa.me/79199938833" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                            <a href="https://vk.ru/athleticsportclub" target="_blank" rel="noopener noreferrer"
+                                >ВКонтакте</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>© <span id="current-year">2024</span> АНО ФОСК «Атлетик»</span>
+                    <a href="#top">НАВЕРХ</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- БЫСТРАЯ СВЯЗЬ НА МОБИЛЬНЫХ -->
+        <div class="mobile-quick-bar" aria-label="Быстрая связь">
+            <a class="mobile-quick-call" href="tel:+79199938833">
+                <span aria-hidden="true">☎</span> Позвонить
+            </a>
+            <a
+                class="mobile-quick-whatsapp"
+                href="https://max.ru/u/f9LHodD0cOK5yE9o4oc0GiQ4f1gjTeHSSIJqxn87KKwQkncwGpJqTx0btwM"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span aria-hidden="true">✉</span> Записаться в Max
+            </a>
+        </div>
+
+        <!-- УВЕДОМЛЕНИЕ О ФАЙЛАХ COOKIE -->
+        <div
+            class="cookie-notice"
+            id="cookie-notice"
+            role="dialog"
+            aria-live="polite"
+            aria-label="Уведомление о файлах cookie"
+            hidden
+        >
+            <p>
+                Мы используем файлы cookie для корректной работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с
+                <a href="pages/privacy.html">Политикой конфиденциальности</a>.
+            </p>
+            <button type="button" id="cookie-accept">Понятно</button>
+        </div>
+
+        <script>
+            (function () {
+                var KEY = 'athletic_cookie_consent';
+                var box = document.getElementById('cookie-notice');
+                var btn = document.getElementById('cookie-accept');
+                if (!box) return;
+                var stored = null;
+                try {
+                    stored = localStorage.getItem(KEY);
+                } catch (e) {}
+                if (!stored) box.hidden = false;
+                if (btn) {
+                    btn.addEventListener('click', function () {
+                        try {
+                            localStorage.setItem(KEY, 'accepted');
+                        } catch (e) {}
+                        box.hidden = true;
+                    });
+                }
+            })();
+        </script>
+    </body>
+</html>

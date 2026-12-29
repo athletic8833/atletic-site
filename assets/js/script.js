@@ -1,0 +1,1120 @@
+(function () {
+    'use strict';
+
+    var SUPABASE_URL = 'https://qpgpltjwcnweowtpdbfl.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_lWsrxpQXi_4n2P93iUK0Ng_6_LGO_0b';
+    var CLUB_WHATSAPP = '79199938833';
+    var STORAGE_BUCKET = 'club-materials';
+
+    var RETRAINING_PROGRAMS = [
+        { id: 'coach-teacher', num: '01', title: 'Тренер - преподаватель', files: [] },
+        { id: 'org-manager', num: '02', title: 'Руководитель спортивной организации', files: [] },
+        { id: 'lfk-instructor', num: '03', title: 'Инструктор по ЛФК', files: [] }
+    ];
+
+    var ROLE_LABELS = {
+        is_admin: 'Админ',
+        is_owner: 'Владелец',
+        is_teacher: 'Тренер',
+        is_retraining: 'Профпереподготовка',
+        is_student: 'Ученик'
+    };
+
+    var USERS_CACHE_KEY = 'athletic_profiles_fallback_v1';
+
+    var noticeEl = document.getElementById('notice');
+    var authCard = document.getElementById('authCard');
+    var profileCard = document.getElementById('profileCard');
+
+    var tabLogin = document.getElementById('tab-login');
+    var tabRegister = document.getElementById('tab-register');
+    var loginForm = document.getElementById('pane-login');
+    var registerForm = document.getElementById('pane-register');
+
+    var loginEmail = document.getElementById('login-email');
+    var loginPassword = document.getElementById('login-password');
+
+    var regName = document.getElementById('reg-name');
+    var regPhone = document.getElementById('reg-phone');
+    var regEmail = document.getElementById('reg-email');
+    var regPassword = document.getElementById('reg-password');
+    var regConsentPd = document.getElementById('reg-consent-pd');
+    var regConsentOffer = document.getElementById('reg-consent-offer');
+
+    var profileGreeting = document.getElementById('profile-greeting');
+    var profileAvatar = document.getElementById('profile-avatar');
+    var profileName = document.getElementById('profile-name');
+    var profilePhone = document.getElementById('profile-phone');
+    var profileEmail = document.getElementById('profile-email');
+    var profileRoleBadge = document.getElementById('profile-role-badge');
+    var profileWhatsapp = document.getElementById('profile-whatsapp');
+    var logoutButton = document.getElementById('logout-button');
+
+    var profileTab = document.getElementById('profile-tab');
+    var retrainingTab = document.getElementById('retraining-tab');
+    var literatureTab = document.getElementById('literature-tab');
+    var profilePane = document.getElementById('profile-pane');
+    var retrainingPane = document.getElementById('retraining-pane');
+    var literaturePane = document.getElementById('literature-pane');
+
+    var retrainingUploadForm = document.getElementById('retrainingUploadForm');
+    var retUploadTitle = document.getElementById('retUploadTitle');
+    var retUploadProgram = document.getElementById('retUploadProgram');
+    var retUploadFile = document.getElementById('retUploadFile');
+
+    var literatureUploadForm = document.getElementById('literatureUploadForm');
+    var litUploadTitle = document.getElementById('litUploadTitle');
+    var litUploadFile = document.getElementById('litUploadFile');
+
+    var registeredUsersBlock = document.getElementById('registeredUsersBlock');
+    var registeredUsersTitle = document.getElementById('registeredUsersTitle');
+    var registeredUsersSub = document.getElementById('registeredUsersSub');
+    var registeredUsersTbody = document.getElementById('registeredUsersTbody');
+    var refreshUsersBtn = document.getElementById('refreshUsersBtn');
+    var openUsersModalBtn = document.getElementById('openUsersModalBtn');
+    var openRoleLogsBtn = document.getElementById('openRoleLogsBtn');
+    var closeUsersModalBtn = document.getElementById('closeUsersModalBtn');
+    var modalRefreshUsersBtn = document.getElementById('modalRefreshUsersBtn');
+    var usersModal = document.getElementById('usersModal');
+    var usersModalTitle = document.getElementById('usersModalTitle');
+    var usersModalSub = document.getElementById('usersModalSub');
+    var usersSearchInput = document.getElementById('usersSearchInput');
+
+    var openRoleFilterBtn = document.getElementById('openRoleFilterBtn');
+    var roleFilterModal = document.getElementById('roleFilterModal');
+    var closeRoleFilterBtn = document.getElementById('closeRoleFilterBtn');
+    var resetRoleFilterBtn = document.getElementById('resetRoleFilterBtn');
+    var applyRoleFilterBtn = document.getElementById('applyRoleFilterBtn');
+    var roleFilterCheckboxes = document.querySelectorAll('[data-role-filter-checkbox]');
+
+    var roleLogsModal = document.getElementById('roleLogsModal');
+    var closeRoleLogsModalBtn = document.getElementById('closeRoleLogsModalBtn');
+    var refreshRoleLogsBtn = document.getElementById('refreshRoleLogsBtn');
+    var roleLogsTbody = document.getElementById('roleLogsTbody');
+
+    var retrainingContent = document.getElementById('retrainingContent');
+    var literatureContent = document.getElementById('literatureContent');
+
+    var currentSession = null;
+    var usersCache = [];
+    var materialsCache = [];
+    var roleLogsCache = [];
+    var selectedProgramFilter = 'all';
+    var activeSection = 'profile';
+    var usersSearchQuery = '';
+    var selectedRoleFilters = [];
+
+    function logDev(context, err) {
+        console.warn('[CABINET]', context, err && err.message ? err.message : err || '');
+    }
+
+    function showNotice(message, type) {
+        if (!noticeEl) return;
+        noticeEl.textContent = message;
+        noticeEl.className = 'cabinet-notice' + (type ? ' is-' + type : '');
+        noticeEl.hidden = false;
+    }
+
+    function clearNotice() {
+        if (!noticeEl) return;
+        noticeEl.hidden = true;
+        noticeEl.textContent = '';
+    }
+
+    function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function firstName(fullName) {
+        var parts = String(fullName || '').trim().split(/\s+/);
+        return parts[0] || '';
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function sanitizeFileName(name) {
+        return String(name || 'file')
+            .replace(/[^a-zA-Z0-9._-]+/g, '_')
+            .replace(/^_+|_+$/g, '') || 'file';
+    }
+
+    function loadFallbackUsers() {
+        try {
+            var raw = localStorage.getItem(USERS_CACHE_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveFallbackUsers(list) {
+        try {
+            localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(list));
+        } catch (e) {}
+    }
+
+    function findUserRecord(email) {
+        var em = String(email || '').trim().toLowerCase();
+        for (var i = 0; i < usersCache.length; i += 1) {
+            if (String(usersCache[i].email || '').toLowerCase() === em) {
+                return usersCache[i];
+            }
+        }
+        return null;
+    }
+
+    function getUserFlags(user) {
+        if (!user || !user.email) {
+            return { isAdmin: false, isOwner: false, isTeacher: false, isRetraining: false, isStudent: false };
+        }
+        var rec = findUserRecord(user.email);
+        if (rec) {
+            return {
+                isAdmin: Boolean(rec.isAdmin),
+                isOwner: Boolean(rec.isOwner),
+                isTeacher: Boolean(rec.isTeacher),
+                isRetraining: Boolean(rec.isRetraining),
+                isStudent: Boolean(rec.isStudent)
+            };
+        }
+        return { isAdmin: false, isOwner: false, isTeacher: false, isRetraining: false, isStudent: false };
+    }
+
+    function getUserRole(user) {
+        if (!user || !user.email) return 'guest';
+        var f = getUserFlags(user);
+        if (f.isAdmin) return 'admin';
+        if (f.isOwner) return 'owner';
+        if (f.isTeacher) return 'teacher';
+        if (f.isRetraining) return 'retraining';
+        if (f.isStudent) return 'student';
+        return 'member';
+    }
+
+    function canUploadMaterials(user) {
+        var f = getUserFlags(user);
+        return f.isAdmin || f.isOwner;
+    }
+
+    function canSeeProfile(user) {
+        return Boolean(user && user.email);
+    }
+
+    function canSeeRetraining(user) {
+        var f = getUserFlags(user);
+        return f.isAdmin || f.isOwner || f.isRetraining;
+    }
+
+    function canSeeLiterature(user) {
+        var f = getUserFlags(user);
+        return f.isAdmin || f.isOwner || f.isTeacher || f.isStudent;
+    }
+
+    function applySectionVisibility(user) {
+        var allowProfile = canSeeProfile(user);
+        var allowRetraining = canSeeRetraining(user);
+        var allowLiterature = canSeeLiterature(user);
+        var allowUpload = canUploadMaterials(user);
+
+        profileTab.hidden = !allowProfile;
+        retrainingTab.hidden = !allowRetraining;
+        literatureTab.hidden = !allowLiterature;
+
+        if (retrainingUploadForm) retrainingUploadForm.hidden = !allowUpload;
+        if (literatureUploadForm) literatureUploadForm.hidden = !allowUpload;
+
+        var nextSection = activeSection;
+        if (nextSection === 'retraining' && !allowRetraining) nextSection = 'profile';
+        if (nextSection === 'literature' && !allowLiterature) nextSection = 'profile';
+        setProfileSection(nextSection);
+    }
+
+    function renderMaterialCard(mat) {
+        return (
+            '<div class="literature-doc-card">' +
+            '<div>' +
+            '<p class="literature-doc-title">' + escapeHtml(mat.title || 'Учебный материал') + '</p>' +
+            '<p class="literature-doc-meta">' + escapeHtml(mat.meta || 'Защищённый файл') + '</p>' +
+            '</div>' +
+            '<button type="button" class="literature-open-btn" data-material-id="' +
+            escapeHtml(mat.id) +
+            '">Открыть файл</button>' +
+            '</div>'
+        );
+    }
+
+    function renderRetraining(user) {
+        if (!retrainingContent) return;
+        if (!canSeeRetraining(user)) {
+            retrainingContent.innerHTML =
+                '<div class="literature-empty">' +
+                'Доступ к разделу «Профпереподготовка» закрыт. Назначьте роль «Профпереподготовка», «Владелец» или «Администратор».' +
+                '</div>';
+            return;
+        }
+
+        var filterButtonsHtml =
+            '<div class="program-filter-bar" role="group" aria-label="Фильтр программ профпереподготовки">' +
+            '<button type="button" class="program-filter-btn ' +
+            (selectedProgramFilter === 'all' ? 'is-active' : '') +
+            '" data-program-filter="all">Все программы (3)</button>';
+
+        RETRAINING_PROGRAMS.forEach(function (prog) {
+            filterButtonsHtml +=
+                '<button type="button" class="program-filter-btn ' +
+                (selectedProgramFilter === prog.id ? 'is-active' : '') +
+                '" data-program-filter="' +
+                escapeHtml(prog.id) +
+                '">' +
+                escapeHtml(prog.num + '. ' + prog.title) +
+                '</button>';
+        });
+        filterButtonsHtml += '</div>';
+
+        var visiblePrograms = RETRAINING_PROGRAMS.filter(function (prog) {
+            return selectedProgramFilter === 'all' || selectedProgramFilter === prog.id;
+        });
+
+        var groupsHtml = visiblePrograms
+            .map(function (prog) {
+                var files = materialsCache.filter(function (m) {
+                    return m.section === 'retraining' && m.program_id === prog.id;
+                });
+                var bodyHtml = files.length
+                    ? files.map(renderMaterialCard).join('')
+                    : '<div class="program-files-empty">' +
+                      'Учебные материалы по программе «' +
+                      escapeHtml(prog.title) +
+                      '» пока не загружены.' +
+                      '</div>';
+
+                return (
+                    '<section class="program-group" aria-label="' +
+                    escapeHtml(prog.title) +
+                    '">' +
+                    '<div class="program-group-head">' +
+                    '<div class="program-group-title-wrap">' +
+                    '<span class="program-group-num">' + escapeHtml(prog.num) + '</span>' +
+                    '<h3>' + escapeHtml(prog.title) + '</h3>' +
+                    '</div>' +
+                    '<span class="program-badge">Файлов: ' + files.length + '</span>' +
+                    '</div>' +
+                    bodyHtml +
+                    '</section>'
+                );
+            })
+            .join('');
+
+        retrainingContent.innerHTML = filterButtonsHtml + '<div class="programs-list">' + groupsHtml + '</div>';
+    }
+
+    function renderLiterature(user) {
+        if (!literatureContent) return;
+        if (!canSeeLiterature(user)) {
+            literatureContent.innerHTML =
+                '<div class="literature-empty">' +
+                'Доступ к литературе закрыт. Назначьте роль «Ученик», «Тренер», «Владелец» или «Администратор».' +
+                '</div>';
+            return;
+        }
+
+        var docs = materialsCache.filter(function (m) { return m.section === 'literature'; });
+        if (!docs.length) {
+            literatureContent.innerHTML =
+                '<div class="literature-empty">Материалы ещё не загружены в защищённое хранилище.</div>';
+            return;
+        }
+        literatureContent.innerHTML = '<div class="programs-list">' + docs.map(renderMaterialCard).join('') + '</div>';
+    }
+
+    function matchesRoleFilter(u) {
+        if (!selectedRoleFilters.length) return true;
+        return selectedRoleFilters.some(function (roleKey) {
+            if (roleKey === 'admin') return Boolean(u.isAdmin);
+            if (roleKey === 'owner') return Boolean(u.isOwner);
+            if (roleKey === 'teacher') return Boolean(u.isTeacher);
+            if (roleKey === 'retraining') return Boolean(u.isRetraining);
+            if (roleKey === 'student') return Boolean(u.isStudent);
+            if (roleKey === 'member') {
+                return !u.isAdmin && !u.isOwner && !u.isTeacher && !u.isRetraining && !u.isStudent;
+            }
+            return false;
+        });
+    }
+
+    function updateRoleFilterButton() {
+        if (!openRoleFilterBtn) return;
+        var count = selectedRoleFilters.length;
+        openRoleFilterBtn.textContent = count > 0 ? 'Фильтр по ролям (' + count + ')' : 'Фильтр по ролям';
+        openRoleFilterBtn.classList.toggle('is-active-role', count > 0);
+    }
+
+    function renderRosters(user) {
+        var actorRole = getUserRole(user);
+        var canManageTeachers = actorRole === 'admin' || actorRole === 'owner';
+        var canManageStudents = actorRole === 'admin' || actorRole === 'owner' || actorRole === 'teacher';
+
+        registeredUsersBlock.hidden = true;
+
+        if (!canManageStudents) {
+            closeRoleFilterModal();
+            closeRoleLogsModal();
+            closeUsersModal();
+            return;
+        }
+
+        registeredUsersBlock.hidden = false;
+        if (openRoleLogsBtn) {
+            openRoleLogsBtn.hidden = actorRole !== 'admin';
+        }
+        if (actorRole !== 'admin') {
+            roleLogsCache = [];
+            closeRoleLogsModal();
+        }
+
+        var totalCount = usersCache.length;
+        var roleHint =
+            actorRole === 'admin'
+                ? 'Вы админ: смена ролей выполняется через защищённую RPC-функцию на сервере.'
+                : actorRole === 'owner'
+                  ? 'Вы владелец: можете назначать тренеров, профпереподготовку и учеников.'
+                  : 'Вы тренер: можете назначать пользователей в ученики.';
+
+        registeredUsersTitle.textContent = 'Зарегистрированные пользователи (' + totalCount + ')';
+        registeredUsersSub.textContent = roleHint;
+        if (usersModalSub) usersModalSub.textContent = roleHint;
+
+        var q = String(usersSearchQuery || '').trim().toLowerCase();
+        var filteredUsers = usersCache.filter(function (u) {
+            var matchesSearch = true;
+            if (q) {
+                var nameMatch = String(u.name || '').toLowerCase().indexOf(q) !== -1;
+                var emailMatch = String(u.email || '').toLowerCase().indexOf(q) !== -1;
+                matchesSearch = nameMatch || emailMatch;
+            }
+            return matchesSearch && matchesRoleFilter(u);
+        });
+
+        var isFiltered = Boolean(q) || selectedRoleFilters.length > 0;
+        if (usersModalTitle) {
+            usersModalTitle.textContent = isFiltered
+                ? 'Найдено пользователей: ' + filteredUsers.length + ' из ' + totalCount
+                : 'Зарегистрированные пользователи (' + totalCount + ')';
+        }
+
+        if (!filteredUsers.length) {
+            registeredUsersTbody.innerHTML =
+                '<tr><td colspan="3" style="color:var(--cb-muted);">' +
+                (isFiltered
+                    ? 'По заданным параметрам поиска и фильтра ничего не найдено.'
+                    : 'Пока никто не зарегистрирован.') +
+                '</td></tr>';
+        } else {
+            registeredUsersTbody.innerHTML = filteredUsers
+                .map(function (u) {
+                    var tags = [];
+                    if (u.isAdmin) tags.push('<span class="role-pill is-admin">Админ</span>');
+                    if (u.isOwner) tags.push('<span class="role-pill is-owner">Владелец</span>');
+                    if (u.isTeacher) tags.push('<span class="role-pill is-teacher">Тренер</span>');
+                    if (u.isRetraining) tags.push('<span class="role-pill is-retraining">Профпереподготовка</span>');
+                    if (u.isStudent) tags.push('<span class="role-pill is-student">Ученик</span>');
+                    if (!tags.length) tags.push('<span class="role-pill">Участник</span>');
+
+                    var buttonsHtml = '';
+                    if (actorRole === 'admin') {
+                        buttonsHtml +=
+                            '<button type="button" class="mini-btn ' + (u.isAdmin ? 'is-active-role' : '') +
+                            '" data-action="toggle-admin" data-email="' + encodeURIComponent(u.email) + '">' +
+                            (u.isAdmin ? 'Снять админа' : 'Сделать админом') +
+                            '</button>';
+                        buttonsHtml +=
+                            '<button type="button" class="mini-btn ' + (u.isOwner ? 'is-active-role' : '') +
+                            '" data-action="toggle-owner" data-email="' + encodeURIComponent(u.email) + '">' +
+                            (u.isOwner ? 'Снять владельца' : 'Сделать владельцем') +
+                            '</button>';
+                    }
+                    if (canManageTeachers) {
+                        buttonsHtml +=
+                            '<button type="button" class="mini-btn ' + (u.isTeacher ? 'is-active-role' : '') +
+                            '" data-action="toggle-teacher" data-email="' + encodeURIComponent(u.email) + '">' +
+                            (u.isTeacher ? 'Снять тренера' : 'В тренеры') +
+                            '</button>';
+                        buttonsHtml +=
+                            '<button type="button" class="mini-btn ' + (u.isRetraining ? 'is-active-role' : '') +
+                            '" data-action="toggle-retraining" data-email="' + encodeURIComponent(u.email) + '">' +
+                            (u.isRetraining ? 'Снять профпереподготовку' : 'В профпереподготовку') +
+                            '</button>';
+                    }
+                    buttonsHtml +=
+                        '<button type="button" class="mini-btn ' + (u.isStudent ? 'is-active-role' : '') +
+                        '" data-action="toggle-student" data-email="' + encodeURIComponent(u.email) + '">' +
+                        (u.isStudent ? 'Снять ученика' : 'В ученики') +
+                        '</button>';
+
+                    return (
+                        '<tr>' +
+                        '<td><strong>' + escapeHtml(u.name || 'Без имени') + '</strong><br><span style="color:var(--cb-muted);font-size:12px;">' + escapeHtml(u.email) + '</span></td>' +
+                        '<td>' + tags.join(' ') + '</td>' +
+                        '<td><div class="roster-actions">' + buttonsHtml + '</div></td>' +
+                        '</tr>'
+                    );
+                })
+                .join('');
+        }
+    }
+
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        showNotice('Не удалось загрузить библиотеку Supabase.', 'error');
+        return;
+    }
+
+    var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function openProtectedMaterial(materialId) {
+        if (!currentSession || !materialId) return;
+        var popup = window.open('', '_blank', 'noopener,noreferrer');
+        try {
+            var res = await supabase.functions.invoke('material-url', {
+                body: { materialId: materialId }
+            });
+            if (res.error || !res.data || !res.data.url) {
+                if (popup) popup.close();
+                logDev('material-url', res.error || 'missing url');
+                showNotice('Не удалось получить доступ к файлу. Проверьте права роли.', 'error');
+                return;
+            }
+            if (popup) {
+                popup.location.href = res.data.url;
+            } else {
+                window.location.href = res.data.url;
+            }
+        } catch (e) {
+            if (popup) popup.close();
+            logDev('material-url exception', e);
+            showNotice('Ошибка при открытии файла.', 'error');
+        }
+    }
+
+    async function uploadMaterial(section, programId, title, file) {
+        if (!currentSession || !currentSession.user || !canUploadMaterials(currentSession.user)) {
+            showNotice('Недостаточно прав для загрузки материалов.', 'error');
+            return;
+        }
+        var safeName = sanitizeFileName(file.name);
+        var storagePath = section + '/' + (programId ? programId + '/' : '') + Date.now() + '_' + safeName;
+
+        var up = await supabase.storage.from(STORAGE_BUCKET).upload(storagePath, file, {
+            upsert: false
+        });
+        if (up.error) {
+            logDev('storage upload', up.error);
+            showNotice('Ошибка загрузки файла в хранилище: ' + up.error.message, 'error');
+            return;
+        }
+
+        var metaText = (file.name || 'Файл') + ' · ' + Math.max(1, Math.round(file.size / 1024)) + ' КБ';
+        var ins = await supabase.from('club_materials').insert({
+            section: section,
+            program_id: programId || null,
+            title: title,
+            meta: metaText,
+            storage_path: storagePath,
+            created_by: currentSession.user.id
+        });
+
+        if (ins.error) {
+            logDev('club_materials insert', ins.error);
+            showNotice('Файл загружен, но не записан в каталог: ' + ins.error.message, 'error');
+            return;
+        }
+
+        materialsCache = await fetchMaterialsList();
+        renderRetraining(currentSession.user);
+        renderLiterature(currentSession.user);
+        showNotice('Материал «' + title + '» добавлен.', 'success');
+    }
+
+    if (retrainingUploadForm) {
+        retrainingUploadForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            var title = retUploadTitle.value.trim();
+            var programId = retUploadProgram.value;
+            var file = retUploadFile.files && retUploadFile.files[0];
+            if (!title || !file) return;
+            await uploadMaterial('retraining', programId, title, file);
+            retrainingUploadForm.reset();
+        });
+    }
+
+    if (literatureUploadForm) {
+        literatureUploadForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            var title = litUploadTitle.value.trim();
+            var file = litUploadFile.files && litUploadFile.files[0];
+            if (!title || !file) return;
+            await uploadMaterial('literature', null, title, file);
+            literatureUploadForm.reset();
+        });
+    }
+
+    retrainingContent.addEventListener('click', function (event) {
+        var filterBtn = event.target.closest('button[data-program-filter]');
+        if (filterBtn && currentSession && currentSession.user) {
+            selectedProgramFilter = filterBtn.getAttribute('data-program-filter') || 'all';
+            renderRetraining(currentSession.user);
+            return;
+        }
+        var openBtn = event.target.closest('button[data-material-id]');
+        if (openBtn) openProtectedMaterial(openBtn.getAttribute('data-material-id'));
+    });
+
+    literatureContent.addEventListener('click', function (event) {
+        var openBtn = event.target.closest('button[data-material-id]');
+        if (openBtn) openProtectedMaterial(openBtn.getAttribute('data-material-id'));
+    });
+
+    async function fetchUsersList() {
+        var fallback = loadFallbackUsers();
+        try {
+            var res = await supabase
+                .from('club_profiles')
+                .select('email, full_name, phone, is_admin, is_owner, is_teacher, is_student, is_retraining')
+                .order('email', { ascending: true });
+
+            if (res.error) {
+                logDev('club_profiles select', res.error);
+                showNotice('Ошибка чтения таблицы club_profiles: ' + res.error.message, 'error');
+                return fallback;
+            }
+            if (Array.isArray(res.data)) {
+                var mapped = res.data.map(function (row) {
+                    return {
+                        email: String(row.email || '').toLowerCase(),
+                        name: row.full_name || '',
+                        phone: row.phone || '',
+                        isAdmin: Boolean(row.is_admin),
+                        isOwner: Boolean(row.is_owner),
+                        isTeacher: Boolean(row.is_teacher),
+                        isRetraining: Boolean(row.is_retraining),
+                        isStudent: Boolean(row.is_student)
+                    };
+                });
+                saveFallbackUsers(mapped);
+                return mapped;
+            }
+        } catch (e) {
+            logDev('fetchUsersList', e);
+        }
+        return fallback;
+    }
+
+    async function fetchMaterialsList() {
+        try {
+            var res = await supabase
+                .from('club_materials')
+                .select('id, section, program_id, title, meta')
+                .order('created_at', { ascending: true });
+            if (!res.error && Array.isArray(res.data)) {
+                return res.data;
+            }
+            if (res.error) logDev('club_materials select', res.error);
+        } catch (e) {
+            logDev('fetchMaterialsList', e);
+        }
+        return [];
+    }
+
+    async function fetchRoleLogs() {
+        if (!currentSession || !currentSession.user || getUserRole(currentSession.user) !== 'admin') {
+            return [];
+        }
+        try {
+            var res = await supabase
+                .from('club_role_logs')
+                .select('created_at, actor_email, target_email, role_name, old_value, new_value')
+                .order('created_at', { ascending: false })
+                .limit(100);
+
+            if (res.error) {
+                logDev('club_role_logs select', res.error);
+                showNotice('Ошибка чтения логов: ' + res.error.message, 'error');
+                return [];
+            }
+            return Array.isArray(res.data) ? res.data : [];
+        } catch (e) {
+            logDev('fetchRoleLogs', e);
+            return [];
+        }
+    }
+
+    function renderRoleLogs() {
+        if (!roleLogsTbody) return;
+        if (!roleLogsCache.length) {
+            roleLogsTbody.innerHTML =
+                '<tr><td colspan="4" style="color:var(--cb-muted);">Записей пока нет.</td></tr>';
+            return;
+        }
+
+        roleLogsTbody.innerHTML = roleLogsCache
+            .map(function (log) {
+                var dt = log.created_at
+                    ? new Date(log.created_at).toLocaleString('ru-RU')
+                    : '—';
+                var roleLabel = ROLE_LABELS[log.role_name] || log.role_name || '—';
+                var actionText = log.new_value
+                    ? 'Выдана роль: ' + roleLabel
+                    : 'Снята роль: ' + roleLabel;
+
+                return (
+                    '<tr>' +
+                    '<td style="white-space:nowrap;">' + escapeHtml(dt) + '</td>' +
+                    '<td>' + escapeHtml(log.actor_email) + '</td>' +
+                    '<td>' + escapeHtml(log.target_email) + '</td>' +
+                    '<td>' + escapeHtml(actionText) + '</td>' +
+                    '</tr>'
+                );
+            })
+            .join('');
+    }
+
+    async function syncUserProfile(user, extraMeta) {
+        if (!user || !user.email) return;
+        var meta = Object.assign({}, user.user_metadata || {}, extraMeta || {});
+        var em = user.email.toLowerCase();
+
+        var existing = await supabase
+            .from('club_profiles')
+            .select('email, user_id, full_name, phone')
+            .eq('email', em)
+            .maybeSingle();
+
+        if (existing.error) {
+            logDev('club_profiles check', existing.error);
+            showNotice('Ошибка проверки профиля: ' + existing.error.message, 'error');
+            return;
+        }
+
+        if (existing.data) {
+            var needUpdate =
+                existing.data.user_id !== user.id ||
+                (meta.full_name && existing.data.full_name !== meta.full_name) ||
+                (meta.phone && existing.data.phone !== meta.phone);
+            if (!needUpdate) return;
+
+            var patch = { user_id: user.id, updated_at: new Date().toISOString() };
+            if (meta.full_name) patch.full_name = meta.full_name;
+            if (meta.phone) patch.phone = meta.phone;
+            var upd = await supabase.from('club_profiles').update(patch).eq('email', em);
+            if (upd.error) {
+                logDev('club_profiles update', upd.error);
+                showNotice('Ошибка обновления профиля: ' + upd.error.message, 'error');
+            }
+        } else {
+            var ins = await supabase.from('club_profiles').insert({
+                user_id: user.id,
+                email: em,
+                full_name: meta.full_name || '',
+                phone: meta.phone || '',
+                is_admin: false,
+                is_owner: false,
+                is_teacher: false,
+                is_retraining: false,
+                is_student: false,
+                updated_at: new Date().toISOString()
+            });
+            if (ins.error) {
+                logDev('club_profiles insert', ins.error);
+                showNotice('Ошибка добавления профиля: ' + ins.error.message, 'error');
+            }
+        }
+    }
+
+    async function setRoleViaRpc(targetEmail, roleName, roleValue, successMsg) {
+        var res = await supabase.rpc('set_club_user_role', {
+            target_email: targetEmail,
+            role_name: roleName,
+            role_value: roleValue
+        });
+        if (res.error) {
+            logDev('set_club_user_role', res.error);
+            showNotice('Отказ при изменении роли: ' + res.error.message, 'error');
+            return;
+        }
+        showNotice(successMsg, 'success');
+        usersCache = await fetchUsersList();
+        materialsCache = await fetchMaterialsList();
+        if (roleLogsModal && !roleLogsModal.hidden) {
+            roleLogsCache = await fetchRoleLogs();
+            renderRoleLogs();
+        }
+        await renderSession(currentSession);
+    }
+
+    async function handleRosterClick(event) {
+        var btn = event.target.closest('button[data-action][data-email]');
+        if (!btn || !currentSession || !currentSession.user) return;
+
+        var actorRole = getUserRole(currentSession.user);
+        var targetEmail = decodeURIComponent(btn.getAttribute('data-email') || '').toLowerCase();
+        var action = btn.getAttribute('data-action');
+        var target = findUserRecord(targetEmail);
+        if (!target) return;
+
+        if (action === 'toggle-admin' && actorRole === 'admin') {
+            var nextAdmin = !target.isAdmin;
+            await setRoleViaRpc(targetEmail, 'is_admin', nextAdmin, nextAdmin ? 'Админ назначен.' : 'Роль админа снята.');
+        } else if (action === 'toggle-owner' && actorRole === 'admin') {
+            var nextOwner = !target.isOwner;
+            await setRoleViaRpc(targetEmail, 'is_owner', nextOwner, nextOwner ? 'Владелец назначен.' : 'Роль владельца снята.');
+        } else if (action === 'toggle-teacher' && (actorRole === 'admin' || actorRole === 'owner')) {
+            var nextTeacher = !target.isTeacher;
+            await setRoleViaRpc(targetEmail, 'is_teacher', nextTeacher, nextTeacher ? 'Тренер назначен.' : 'Роль тренера снята.');
+        } else if (action === 'toggle-retraining' && (actorRole === 'admin' || actorRole === 'owner')) {
+            var nextRetraining = !target.isRetraining;
+            await setRoleViaRpc(
+                targetEmail,
+                'is_retraining',
+                nextRetraining,
+                nextRetraining ? 'Доступ к профпереподготовке выдан.' : 'Доступ к профпереподготовке снят.'
+            );
+        } else if (
+            action === 'toggle-student' &&
+            (actorRole === 'admin' || actorRole === 'owner' || actorRole === 'teacher')
+        ) {
+            var nextStudent = !target.isStudent;
+            await setRoleViaRpc(targetEmail, 'is_student', nextStudent, nextStudent ? 'Ученик назначен.' : 'Статус ученика снят.');
+        }
+    }
+
+    registeredUsersTbody.addEventListener('click', handleRosterClick);
+
+    function openUsersModal() {
+        if (!usersModal || !currentSession || !currentSession.user) return;
+        usersModal.hidden = false;
+        document.body.classList.add('modal-open');
+        if (usersSearchInput) usersSearchInput.focus();
+    }
+
+    function closeUsersModal() {
+        closeRoleFilterModal();
+        if (!usersModal) return;
+        usersModal.hidden = true;
+        if (!roleLogsModal || roleLogsModal.hidden) {
+            document.body.classList.remove('modal-open');
+        }
+    }
+
+    function openRoleFilterModal() {
+        if (!roleFilterModal) return;
+        roleFilterCheckboxes.forEach(function (cb) {
+            cb.checked = selectedRoleFilters.indexOf(cb.value) !== -1;
+        });
+        roleFilterModal.hidden = false;
+    }
+
+    function closeRoleFilterModal() {
+        if (!roleFilterModal) return;
+        roleFilterModal.hidden = true;
+    }
+
+    async function openRoleLogsModal() {
+        if (!roleLogsModal || !currentSession || !currentSession.user) return;
+        if (getUserRole(currentSession.user) !== 'admin') return;
+        roleLogsModal.hidden = false;
+        document.body.classList.add('modal-open');
+        roleLogsTbody.innerHTML =
+            '<tr><td colspan="4" style="color:var(--cb-muted);">Загрузка логов...</td></tr>';
+        roleLogsCache = await fetchRoleLogs();
+        renderRoleLogs();
+    }
+
+    function closeRoleLogsModal() {
+        if (!roleLogsModal) return;
+        roleLogsModal.hidden = true;
+        if (!usersModal || usersModal.hidden) {
+            document.body.classList.remove('modal-open');
+        }
+    }
+
+    if (openUsersModalBtn) openUsersModalBtn.addEventListener('click', openUsersModal);
+    if (closeUsersModalBtn) closeUsersModalBtn.addEventListener('click', closeUsersModal);
+    if (usersModal) {
+        usersModal.addEventListener('click', function (event) {
+            if (event.target === usersModal) closeUsersModal();
+        });
+    }
+
+    if (openRoleLogsBtn) openRoleLogsBtn.addEventListener('click', openRoleLogsModal);
+    if (closeRoleLogsModalBtn) closeRoleLogsModalBtn.addEventListener('click', closeRoleLogsModal);
+    if (roleLogsModal) {
+        roleLogsModal.addEventListener('click', function (event) {
+            if (event.target === roleLogsModal) closeRoleLogsModal();
+        });
+    }
+    if (refreshRoleLogsBtn) {
+        refreshRoleLogsBtn.addEventListener('click', async function () {
+            roleLogsCache = await fetchRoleLogs();
+            renderRoleLogs();
+            showNotice('Логи обновлены.', 'info');
+        });
+    }
+
+    if (openRoleFilterBtn) openRoleFilterBtn.addEventListener('click', openRoleFilterModal);
+    if (closeRoleFilterBtn) closeRoleFilterBtn.addEventListener('click', closeRoleFilterModal);
+    if (roleFilterModal) {
+        roleFilterModal.addEventListener('click', function (event) {
+            if (event.target === roleFilterModal) closeRoleFilterModal();
+        });
+    }
+    if (resetRoleFilterBtn) {
+        resetRoleFilterBtn.addEventListener('click', function () {
+            selectedRoleFilters = [];
+            roleFilterCheckboxes.forEach(function (cb) {
+                cb.checked = false;
+            });
+            updateRoleFilterButton();
+            if (currentSession && currentSession.user) {
+                renderRosters(currentSession.user);
+            }
+            closeRoleFilterModal();
+        });
+    }
+    if (applyRoleFilterBtn) {
+        applyRoleFilterBtn.addEventListener('click', function () {
+            var next = [];
+            roleFilterCheckboxes.forEach(function (cb) {
+                if (cb.checked) next.push(cb.value);
+            });
+            selectedRoleFilters = next;
+            updateRoleFilterButton();
+            if (currentSession && currentSession.user) {
+                renderRosters(currentSession.user);
+            }
+            closeRoleFilterModal();
+        });
+    }
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            if (roleFilterModal && !roleFilterModal.hidden) {
+                closeRoleFilterModal();
+            } else if (roleLogsModal && !roleLogsModal.hidden) {
+                closeRoleLogsModal();
+            } else if (usersModal && !usersModal.hidden) {
+                closeUsersModal();
+            }
+        }
+    });
+    if (usersSearchInput) {
+        usersSearchInput.addEventListener('input', function () {
+            usersSearchQuery = usersSearchInput.value || '';
+            if (currentSession && currentSession.user) {
+                renderRosters(currentSession.user);
+            }
+        });
+    }
+
+    async function refreshUsersAndMaterials() {
+        if (!currentSession) return;
+        usersCache = await fetchUsersList();
+        materialsCache = await fetchMaterialsList();
+        await renderSession(currentSession);
+        showNotice('Список пользователей обновлён.', 'info');
+    }
+
+    refreshUsersBtn.addEventListener('click', refreshUsersAndMaterials);
+    if (modalRefreshUsersBtn) modalRefreshUsersBtn.addEventListener('click', refreshUsersAndMaterials);
+
+    function setProfileSection(section) {
+        activeSection = section;
+        var showProfile = section === 'profile';
+        var showRetraining = section === 'retraining';
+        var showLit = section === 'literature';
+
+        profileTab.classList.toggle('is-active', showProfile);
+        retrainingTab.classList.toggle('is-active', showRetraining);
+        literatureTab.classList.toggle('is-active', showLit);
+
+        profileTab.setAttribute('aria-selected', String(showProfile));
+        retrainingTab.setAttribute('aria-selected', String(showRetraining));
+        literatureTab.setAttribute('aria-selected', String(showLit));
+
+        profilePane.hidden = !showProfile;
+        retrainingPane.hidden = !showRetraining;
+        literaturePane.hidden = !showLit;
+    }
+
+    profileTab.addEventListener('click', function () {
+        if (currentSession && currentSession.user && !canSeeProfile(currentSession.user)) return;
+        setProfileSection('profile');
+    });
+    retrainingTab.addEventListener('click', function () {
+        if (currentSession && currentSession.user && !canSeeRetraining(currentSession.user)) return;
+        setProfileSection('retraining');
+    });
+    literatureTab.addEventListener('click', function () {
+        if (currentSession && currentSession.user && !canSeeLiterature(currentSession.user)) return;
+        setProfileSection('literature');
+    });
+
+    function setTab(name) {
+        var isLogin = name === 'login';
+        tabLogin.classList.toggle('is-active', isLogin);
+        tabRegister.classList.toggle('is-active', !isLogin);
+        loginForm.hidden = !isLogin;
+        registerForm.hidden = isLogin;
+        clearNotice();
+    }
+
+    tabLogin.addEventListener('click', function () { setTab('login'); });
+    tabRegister.addEventListener('click', function () { setTab('register'); });
+
+    async function renderSession(session) {
+        currentSession = session;
+        if (session && session.user) {
+            var user = session.user;
+            await syncUserProfile(user);
+            usersCache = await fetchUsersList();
+            materialsCache = await fetchMaterialsList();
+
+            var meta = user.user_metadata || {};
+            var name = meta.full_name || '';
+            var phone = meta.phone || '';
+            var email = user.email || '';
+
+            var role = getUserRole(user);
+            var roleText = 'Участник';
+            profileRoleBadge.className = 'role-pill';
+            if (role === 'admin') {
+                roleText = 'Администратор';
+                profileRoleBadge.classList.add('is-admin');
+            } else if (role === 'owner') {
+                roleText = 'Владелец';
+                profileRoleBadge.classList.add('is-owner');
+            } else if (role === 'teacher') {
+                roleText = 'Тренер';
+                profileRoleBadge.classList.add('is-teacher');
+            } else if (role === 'retraining') {
+                roleText = 'Профпереподготовка';
+                profileRoleBadge.classList.add('is-retraining');
+            } else if (role === 'student') {
+                roleText = 'Ученик';
+                profileRoleBadge.classList.add('is-student');
+            }
+            profileRoleBadge.textContent = roleText;
+
+            profileName.textContent = name || 'Не указано';
+            profilePhone.textContent = phone || 'Не указано';
+            profileEmail.textContent = email || 'Не указано';
+            profileGreeting.textContent = name ? 'Здравствуйте, ' + firstName(name) + '!' : 'Здравствуйте!';
+            profileAvatar.textContent = String(name || email || 'А').trim().charAt(0).toUpperCase();
+            profileWhatsapp.href = 'https://wa.me/' + CLUB_WHATSAPP;
+
+            renderRosters(user);
+            renderRetraining(user);
+            renderLiterature(user);
+            applySectionVisibility(user);
+
+            authCard.hidden = true;
+            profileCard.hidden = false;
+        } else {
+            roleLogsCache = [];
+            closeRoleLogsModal();
+            closeUsersModal();
+            authCard.hidden = false;
+            profileCard.hidden = true;
+        }
+    }
+
+    loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var email = loginEmail.value.trim();
+        var password = loginPassword.value;
+        if (!email || !password || !isValidEmail(email)) {
+            showNotice('Введите корректные email и пароль.', 'error');
+            return;
+        }
+        clearNotice();
+        supabase.auth.signInWithPassword({ email: email, password: password }).then(function (res) {
+            if (res.error) {
+                logDev('login', res.error);
+                showNotice('Неверный email или пароль.', 'error');
+                return;
+            }
+            loginForm.reset();
+            showNotice('Вход выполнен.', 'success');
+        });
+    });
+
+    registerForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var name = regName.value.trim();
+        var phone = regPhone.value.trim();
+        var email = regEmail.value.trim();
+        var password = regPassword.value;
+
+        if (!name || !phone || !email || !isValidEmail(email) || password.length < 6) {
+            showNotice('Заполните все поля корректно (пароль от 6 символов).', 'error');
+            return;
+        }
+        if (!regConsentPd.checked || !regConsentOffer.checked) {
+            showNotice('Отметьте обязательные согласия.', 'error');
+            return;
+        }
+        clearNotice();
+
+        supabase.auth
+            .signUp({
+                email: email,
+                password: password,
+                options: { data: { full_name: name, phone: phone } }
+            })
+            .then(function (res) {
+                if (res.error) {
+                    logDev('register', res.error);
+                    showNotice(res.error.message || 'Ошибка регистрации.', 'error');
+                    return;
+                }
+                registerForm.reset();
+                showNotice(
+                    res.data && res.data.session
+                        ? 'Регистрация завершена. Вы вошли в кабинет.'
+                        : 'Регистрация завершена. Подтвердите email по ссылке из письма.',
+                    'success'
+                );
+            });
+    });
+
+    logoutButton.addEventListener('click', function () {
+        supabase.auth.signOut().then(function () {
+            roleLogsCache = [];
+            closeRoleLogsModal();
+            closeUsersModal();
+            selectedProgramFilter = 'all';
+            selectedRoleFilters = [];
+            updateRoleFilterButton();
+            usersSearchQuery = '';
+            if (usersSearchInput) usersSearchInput.value = '';
+            usersCache = [];
+            materialsCache = [];
+            setTab('login');
+            setProfileSection('profile');
+            showNotice('Вы вышли из аккаунта.', 'info');
+        });
+    });
+
+    supabase.auth.onAuthStateChange(function (_ev, session) {
+        renderSession(session);
+    });
+
+    supabase.auth.getSession().then(function (res) {
+        renderSession(res.data ? res.data.session : null);
+    });
+})();
