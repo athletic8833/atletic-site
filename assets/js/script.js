@@ -1710,6 +1710,24 @@
         var dragStartX = 0;
         var dragDeltaX = 0;
 
+        listEl.addEventListener('click', function (event) {
+    var delBtn = event.target.closest('[data-news-delete]');
+    if (!delBtn) return;
+    var id = delBtn.getAttribute('data-news-delete');
+    var next = loadNews().filter(function (item) {
+        return item.id !== id;
+    });
+    saveNews(next);
+    if (listEl) {
+        listEl.style.transition = 'none';
+        listEl.style.transform = 'translate3d(0, 0, 0)';
+    }
+    renderNews();
+    requestAnimationFrame(function () {
+        if (listEl) listEl.style.transition = '';
+    });
+});
+
         function formatDate(isoDate) {
             if (!isoDate) return '';
             var parts = String(isoDate).split('-');
