@@ -2806,3 +2806,14 @@ body[data-theme="light"] .news-modal-close {
 .header .dropdown-toggle {
     font-size: 12.5px;
 }
+
+.hero > .container {
+    width: min(var(--container), calc(100% - 64px));
+    max-width: var(--container);
+    margin-inline: auto;
+}
+
+.hero-content {
+    width: 100%;
+    padding-left: 0;
+}
