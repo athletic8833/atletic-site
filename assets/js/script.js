@@ -1683,6 +1683,8 @@
         var viewportEl = document.getElementById('news-viewport');
         var listEl = document.getElementById('news-list');
         var emptyEl = document.getElementById('news-empty');
+        var prevBtn = document.getElementById('news-prev');
+        var nextBtn = document.getElementById('news-next');
         var paginationEl = document.getElementById('news-pagination');
 
         if (!modal && !listEl) return;
@@ -1704,16 +1706,14 @@
         var currentPage = 1;
         var totalPagesCount = 1;
 
+        var pointerActive = false;
         var dragStartX = 0;
         var dragDeltaX = 0;
-        var isDragging = false;
 
         function formatDate(isoDate) {
             if (!isoDate) return '';
             var parts = String(isoDate).split('-');
-            if (parts.length === 3) {
-                return parts[2] + '.' + parts[1] + '.' + parts[0];
-            }
+            if (parts.length === 3) return parts[2] + '.' + parts[1] + '.' + parts[0];
             return isoDate;
         }
 
@@ -1750,10 +1750,7 @@
         }
 
         function setPreviewFile(file) {
-            if (!file) {
-                clearPreview();
-                return;
-            }
+            if (!file) return clearPreview();
             if (!file.type || file.type.indexOf('image/') !== 0) {
                 window.alert('Выберите изображение (JPG, PNG, WEBP).');
                 return;
@@ -1762,12 +1759,7 @@
                 window.alert('Размер файла не должен превышать 5 МБ.');
                 return;
             }
-
-            if (currentPreviewUrl) {
-                URL.revokeObjectURL(currentPreviewUrl);
-                currentPreviewUrl = '';
-            }
-
+            if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
             selectedFile = file;
             currentPreviewUrl = URL.createObjectURL(file);
             if (previewImg) previewImg.src = currentPreviewUrl;
@@ -1775,90 +1767,32 @@
             if (previewBox) previewBox.hidden = false;
         }
 
-        function setTrackOffset(pageIndex, extraPx) {
-            if (!listEl) return;
-            var basePercent = -pageIndex * 100;
-            if (extraPx) {
-                listEl.style.transform = 'translate3d(calc(' + basePercent + '% + ' + extraPx + 'px), 0, 0)';
-            } else {
-                listEl.style.transform = 'translate3d(' + basePercent + '%, 0, 0)';
+        function goToPage(page) {
+            if (totalPagesCount < 1) page = 1;
+            if (page < 1) page = 1;
+            if (page > totalPagesCount) page = totalPagesCount;
+            currentPage = page;
+
+            if (listEl) {
+                listEl.style.transform = 'translate3d(' + -(currentPage - 1) * 100 + '%, 0, 0)';
             }
-        }
+            if (prevBtn) prevBtn.disabled = currentPage <= 1;
+            if (nextBtn) nextBtn.disabled = currentPage >= totalPagesCount;
 
-        function buildPageList(current, total) {
-            if (total <= 9) {
-                var arr = [];
-                for (var i = 1; i <= total; i += 1) arr.push(i);
-                return arr;
-            }
-            var pages = [1];
-            var start = Math.max(2, current - 1);
-            var end = Math.min(total - 1, current + 1);
-            if (start > 2) pages.push('dots');
-            for (var p = start; p <= end; p += 1) pages.push(p);
-            if (end < total - 1) pages.push('dots');
-            pages.push(total);
-            return pages;
-        }
-
-        function renderPagination(totalPages, totalItems) {
-            if (!paginationEl) return;
-            totalPagesCount = totalPages;
-
-            if (totalPages <= 1) {
-                paginationEl.innerHTML = '';
-                paginationEl.hidden = true;
-                return;
-            }
-
-            var buttonsHtml = [];
-            buttonsHtml.push(
-                '<button type="button" class="news-page-btn" data-news-page="' +
-                    (currentPage - 1) +
-                    '"' +
-                    (currentPage <= 1 ? ' disabled' : '') +
-                    ' aria-label="Предыдущая страница">←</button>'
-            );
-
-            buildPageList(currentPage, totalPages).forEach(function (entry) {
-                if (entry === 'dots') {
-                    buttonsHtml.push('<span class="news-page-dots" aria-hidden="true">…</span>');
-                    return;
+            if (paginationEl) {
+                var btns = paginationEl.querySelectorAll('[data-news-page]');
+                btns.forEach(function (btn) {
+                    var p = Number(btn.getAttribute('data-news-page'));
+                    var active = p === currentPage;
+                    btn.classList.toggle('is-active', active);
+                    if (active) btn.setAttribute('aria-current', 'page');
+                    else btn.removeAttribute('aria-current');
+                });
+                var counter = paginationEl.querySelector('.news-page-counter');
+                if (counter) {
+                    counter.textContent = 'Страница ' + currentPage + ' из ' + totalPagesCount;
                 }
-                var isCurrent = entry === currentPage;
-                buttonsHtml.push(
-                    '<button type="button" class="news-page-btn' +
-                        (isCurrent ? ' is-active' : '') +
-                        '" data-news-page="' +
-                        entry +
-                        '"' +
-                        (isCurrent ? ' aria-current="page"' : '') +
-                        '>' +
-                        entry +
-                        '</button>'
-                );
-            });
-
-            buttonsHtml.push(
-                '<button type="button" class="news-page-btn" data-news-page="' +
-                    (currentPage + 1) +
-                    '"' +
-                    (currentPage >= totalPages ? ' disabled' : '') +
-                    ' aria-label="Следующая страница">→</button>'
-            );
-
-            buttonsHtml.push(
-                '<div class="news-page-counter">Страница ' +
-                    currentPage +
-                    ' из ' +
-                    totalPages +
-                    ' · Всего новостей: ' +
-                    totalItems +
-                    '</div>'
-            );
-
-            paginationEl.innerHTML = buttonsHtml.join('');
-            paginationEl.hidden = false;
+            }
         }
 
         function renderCardHtml(item) {
@@ -1905,39 +1839,63 @@
                 listEl.innerHTML = '';
                 listEl.style.transform = 'translate3d(0, 0, 0)';
                 if (emptyEl) emptyEl.hidden = false;
-                renderPagination(0, 0);
+                if (prevBtn) prevBtn.hidden = true;
+                if (nextBtn) nextBtn.hidden = true;
+                if (paginationEl) {
+                    paginationEl.innerHTML = '';
+                    paginationEl.hidden = true;
+                }
                 return;
             }
 
             if (emptyEl) emptyEl.hidden = true;
 
-            var totalPages = Math.ceil(items.length / NEWS_PER_PAGE);
-            if (currentPage > totalPages) currentPage = totalPages;
-            if (currentPage < 1) currentPage = 1;
+            totalPagesCount = Math.ceil(items.length / NEWS_PER_PAGE);
+            if (currentPage > totalPagesCount) currentPage = totalPagesCount;
 
             var pagesHtml = [];
-            for (var p = 0; p < totalPages; p += 1) {
+            for (var p = 0; p < totalPagesCount; p += 1) {
                 var slice = items.slice(p * NEWS_PER_PAGE, p * NEWS_PER_PAGE + NEWS_PER_PAGE);
-                pagesHtml.push(
-                    '<div class="news-page" data-page-index="' +
-                        (p + 1) +
-                        '">' +
-                        slice.map(renderCardHtml).join('') +
-                        '</div>'
-                );
+                pagesHtml.push('<div class="news-page">' + slice.map(renderCardHtml).join('') + '</div>');
+            }
+            listEl.innerHTML = pagesHtml.join('');
+
+            var hasMulti = totalPagesCount > 1;
+            if (prevBtn) prevBtn.hidden = !hasMulti;
+            if (nextBtn) nextBtn.hidden = !hasMulti;
+
+            if (paginationEl) {
+                if (!hasMulti) {
+                    paginationEl.innerHTML = '';
+                    paginationEl.hidden = true;
+                } else {
+                    var html = [];
+                    for (var i = 1; i <= totalPagesCount; i += 1) {
+                        html.push(
+                            '<button type="button" class="news-page-btn' +
+                                (i === currentPage ? ' is-active' : '') +
+                                '" data-news-page="' +
+                                i +
+                                '">' +
+                                i +
+                                '</button>'
+                        );
+                    }
+                    html.push(
+                        '<div class="news-page-counter">Страница ' + currentPage + ' из ' + totalPagesCount + '</div>'
+                    );
+                    paginationEl.innerHTML = html.join('');
+                    paginationEl.hidden = false;
+                }
             }
 
-            listEl.innerHTML = pagesHtml.join('');
-            setTrackOffset(currentPage - 1, 0);
-            renderPagination(totalPages, items.length);
+            goToPage(currentPage);
         }
 
         function openModal() {
             if (!modal) return;
             clearPreview();
-            if (dateInput && !dateInput.value) {
-                dateInput.value = new Date().toISOString().slice(0, 10);
-            }
+            if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
             modal.hidden = false;
             document.body.classList.add('modal-open');
             if (titleInput) titleInput.focus();
@@ -1963,23 +1921,57 @@
 
         renderNews();
 
+        if (prevBtn) prevBtn.addEventListener('click', function () { goToPage(currentPage - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goToPage(currentPage + 1); });
+
+        if (paginationEl) {
+            paginationEl.addEventListener('click', function (event) {
+                var btn = event.target.closest('[data-news-page]');
+                if (!btn) return;
+                goToPage(Number(btn.getAttribute('data-news-page')));
+            });
+        }
+
+        if (viewportEl && listEl) {
+            viewportEl.addEventListener('pointerdown', function (event) {
+                if (event.target.closest('button') || totalPagesCount <= 1) return;
+                pointerActive = true;
+                dragStartX = event.clientX;
+                dragDeltaX = 0;
+                listEl.classList.add('is-dragging');
+            });
+
+            window.addEventListener('pointermove', function (event) {
+                if (!pointerActive) return;
+                dragDeltaX = event.clientX - dragStartX;
+                var width = viewportEl.clientWidth || 1;
+                var pct = -(currentPage - 1) * 100 + (dragDeltaX / width) * 100;
+                listEl.style.transform = 'translate3d(' + pct + '%, 0, 0)';
+            });
+
+            window.addEventListener('pointerup', function () {
+                if (!pointerActive) return;
+                pointerActive = false;
+                listEl.classList.remove('is-dragging');
+                var threshold = Math.min(80, (viewportEl.clientWidth || 300) * 0.16);
+                if (dragDeltaX < -threshold && currentPage < totalPagesCount) goToPage(currentPage + 1);
+                else if (dragDeltaX > threshold && currentPage > 1) goToPage(currentPage - 1);
+                else goToPage(currentPage);
+                dragDeltaX = 0;
+            });
+        }
+
         if (openBtn && modal) {
             openBtn.hidden = false;
             openBtn.addEventListener('click', openModal);
         }
-
         if (modal) {
             modal.addEventListener('click', function (event) {
-                if (event.target.closest('[data-news-close]')) {
-                    closeModal();
-                }
+                if (event.target.closest('[data-news-close]')) closeModal();
             });
         }
-
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && modal && !modal.hidden) {
-                closeModal();
-            }
+            if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
         });
 
         if (pickBtn && fileInput) {
@@ -1988,98 +1980,37 @@
                 fileInput.click();
             });
         }
-
         if (dropzone && fileInput) {
             dropzone.addEventListener('click', function (event) {
                 if (event.target.closest('#news-remove-image, #news-pick-file')) return;
                 fileInput.click();
             });
-
-            dropzone.addEventListener('keydown', function (event) {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    fileInput.click();
-                }
-            });
-
             ['dragenter', 'dragover'].forEach(function (evName) {
                 dropzone.addEventListener(evName, function (event) {
                     event.preventDefault();
                     dropzone.classList.add('is-dragover');
                 });
             });
-
             ['dragleave', 'drop'].forEach(function (evName) {
                 dropzone.addEventListener(evName, function (event) {
                     event.preventDefault();
                     dropzone.classList.remove('is-dragover');
                 });
             });
-
             dropzone.addEventListener('drop', function (event) {
                 var dt = event.dataTransfer;
-                if (dt && dt.files && dt.files[0]) {
-                    setPreviewFile(dt.files[0]);
-                }
+                if (dt && dt.files && dt.files[0]) setPreviewFile(dt.files[0]);
             });
         }
-
         if (fileInput) {
             fileInput.addEventListener('change', function () {
-                var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-                setPreviewFile(file);
+                setPreviewFile(fileInput.files && fileInput.files[0] ? fileInput.files[0] : null);
             });
         }
-
         if (removeBtn) {
             removeBtn.addEventListener('click', function (event) {
                 event.stopPropagation();
                 clearPreview();
-            });
-        }
-
-        if (viewportEl && listEl) {
-            viewportEl.addEventListener('pointerdown', function (event) {
-                if (event.target.closest('button')) return;
-                if (totalPagesCount <= 1) return;
-                isDragging = true;
-                dragStartX = event.clientX;
-                dragDeltaX = 0;
-                listEl.classList.add('is-dragging');
-            });
-
-            window.addEventListener('pointermove', function (event) {
-                if (!isDragging) return;
-                dragDeltaX = event.clientX - dragStartX;
-                setTrackOffset(currentPage - 1, dragDeltaX);
-            });
-
-            window.addEventListener('pointerup', function () {
-                if (!isDragging) return;
-                isDragging = false;
-                listEl.classList.remove('is-dragging');
-
-                var threshold = Math.min(90, (viewportEl.clientWidth || 300) * 0.18);
-                if (dragDeltaX < -threshold && currentPage < totalPagesCount) {
-                    currentPage += 1;
-                } else if (dragDeltaX > threshold && currentPage > 1) {
-                    currentPage -= 1;
-                }
-                dragDeltaX = 0;
-                setTrackOffset(currentPage - 1, 0);
-                renderPagination(totalPagesCount, loadNews().length);
-            });
-        }
-
-        if (paginationEl) {
-            paginationEl.addEventListener('click', function (event) {
-                var pageBtn = event.target.closest('[data-news-page]');
-                if (!pageBtn || pageBtn.disabled) return;
-                var targetPage = Number(pageBtn.getAttribute('data-news-page'));
-                if (!targetPage || targetPage === currentPage) return;
-                currentPage = targetPage;
-                setTrackOffset(currentPage - 1, 0);
-                renderPagination(totalPagesCount, loadNews().length);
             });
         }
 
@@ -2088,10 +2019,7 @@
                 var delBtn = event.target.closest('[data-news-delete]');
                 if (!delBtn) return;
                 var id = delBtn.getAttribute('data-news-delete');
-                var next = loadNews().filter(function (item) {
-                    return item.id !== id;
-                });
-                saveNews(next);
+                saveNews(loadNews().filter(function (item) { return item.id !== id; }));
                 renderNews();
             });
         }
@@ -2099,7 +2027,6 @@
         if (form) {
             form.addEventListener('submit', function (event) {
                 event.preventDefault();
-
                 var title = titleInput ? titleInput.value.trim() : '';
                 var date = dateInput ? dateInput.value : '';
                 var text = textInput ? textInput.value.trim() : '';
@@ -2114,24 +2041,19 @@
                         text: text,
                         image: imageDataUrl || ''
                     });
-
                     if (!saveNews(items) && imageDataUrl) {
                         items[0].image = '';
                         saveNews(items);
                         window.alert('Новость сохранена без фото: не хватило места в локальном хранилище.');
                     }
-
                     currentPage = 1;
                     form.reset();
                     renderNews();
                     closeModal();
                 }
 
-                if (selectedFile) {
-                    fileToDataUrl(selectedFile, commitNews);
-                } else {
-                    commitNews('');
-                }
+                if (selectedFile) fileToDataUrl(selectedFile, commitNews);
+                else commitNews('');
             });
         }
     })();
