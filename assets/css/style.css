@@ -2737,3 +2737,24 @@ body[data-theme="light"] .news-modal-close {
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
+
+.top-bar > .container,
+.header > .container {
+    max-width: 1140px;
+}
+
+.header-inner {
+    min-height: 68px; /* было 92px */
+}
+
+.logo-image {
+    width: 40px;  /* было 46px */
+    height: 40px;
+    flex: 0 0 40px;
+}
+
+.header-button,
+.register-button {
+    min-height: 36px; /* было 42px */
+    padding: 0 16px;
+}
