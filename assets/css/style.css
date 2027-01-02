@@ -2597,3 +2597,49 @@ body[data-theme='light'] .mobile-quick-bar a.mobile-quick-call:focus-visible {
         transition-duration: 0.01ms;
     }
 }
+/* возвращаем выравнивание шапки, топ-бара и героя по контейнеру */
+.top-bar > .container,
+.header > .container {
+    width: auto;
+    max-width: calc(100% - 48px);
+    margin: 0 24px;
+}
+
+.hero > .container {
+    width: min(var(--container), calc(100% - 64px));
+    max-width: var(--container);
+    margin-inline: auto;
+}
+
+.top-bar-inner,
+.header-inner {
+    padding-inline: 0;
+}
+
+.header-inner {
+    min-height: 84px;
+    gap: 16px;
+}
+
+.header .nav {
+    flex: 1 1 auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.header .nav > a,
+.header .dropdown-toggle {
+    font-size: 12px;
+}
+
+/* сохраняем читаемые отступы на кнопках топ-бара и шапки */
+.topbar-cabinet::before {
+    margin-right: 2px;
+}
+
+.header-button,
+.register-button {
+    min-height: 40px;
+    padding: 0 16px;
+}
