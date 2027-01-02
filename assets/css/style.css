@@ -3037,3 +3037,223 @@ body[data-theme="light"] .news-modal button[type="submit"].button-red:hover {
     border-color: var(--red-dark);
     color: #ffffff;
 }
+
+/* единый стиль всех кнопок главной страницы */
+:is(
+    .button,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .theme-toggle,
+    .header-access-button,
+    .news-add-trigger,
+    .news-delete-btn,
+    .news-pick-btn,
+    .news-remove-image,
+    .news-cancel-btn,
+    .cookie-notice button,
+    .copy-btn,
+    .mobile-quick-bar a
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    box-shadow: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* базовые размеры: основные и компактные кнопки */
+:is(
+    .button,
+    .header-button,
+    .register-button,
+    .news-add-trigger,
+    .news-modal .button,
+    .news-modal .news-pick-btn,
+    .news-modal .news-cancel-btn,
+    .cookie-notice button,
+    .mobile-quick-bar a
+) {
+    min-height: 44px;
+    padding: 0 22px;
+}
+
+:is(
+    .topbar-cabinet,
+    .theme-toggle,
+    .header-access-button,
+    .news-delete-btn,
+    .news-remove-image,
+    .copy-btn
+) {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+}
+
+/* красные акцентные кнопки */
+:is(
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .cookie-notice button,
+    .mobile-quick-whatsapp
+) {
+    background: var(--red);
+    border: 1px solid var(--red);
+    color: #ffffff;
+}
+
+:is(
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .cookie-notice button,
+    .mobile-quick-whatsapp
+):is(:hover, :focus-visible) {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+/* второстепенные (контурные) кнопки */
+:is(
+    .button-outline,
+    .theme-toggle,
+    .header-access-button,
+    .news-pick-btn,
+    .news-cancel-btn,
+    .copy-btn,
+    .mobile-quick-call
+) {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+:is(
+    .button-outline,
+    .theme-toggle,
+    .header-access-button,
+    .news-pick-btn,
+    .news-cancel-btn,
+    .copy-btn,
+    .mobile-quick-call
+):is(:hover, :focus-visible) {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+/* контрастная кнопка на красном баннере кабинета */
+.button-light {
+    background: #141414;
+    border: 1px solid #141414;
+    color: #ffffff;
+}
+
+.button-light:is(:hover, :focus-visible) {
+    background: #242424;
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+/* кнопки удаления */
+:is(.news-delete-btn, .news-remove-image) {
+    background: rgba(224, 22, 37, 0.14);
+    border: 1px solid rgba(224, 22, 37, 0.55);
+    color: #ffffff;
+}
+
+:is(.news-delete-btn, .news-remove-image):is(:hover, :focus-visible) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+    outline: none;
+}
+
+/* светлая тема */
+body[data-theme="light"] :is(
+    .button-outline,
+    .theme-toggle,
+    .header-access-button,
+    .news-pick-btn,
+    .news-cancel-btn,
+    .copy-btn
+) {
+    background: #ffffff;
+    border-color: rgba(17, 17, 17, 0.28);
+    color: #111111;
+}
+
+body[data-theme="light"] :is(
+    .button-outline,
+    .theme-toggle,
+    .header-access-button,
+    .news-pick-btn,
+    .news-cancel-btn,
+    .copy-btn
+):is(:hover, :focus-visible) {
+    background: #141414;
+    border-color: #141414;
+    color: #ffffff;
+}
+
+body[data-theme="light"] :is(.news-delete-btn, .news-remove-image) {
+    background: #ffffff;
+    border-color: var(--red);
+    color: var(--red);
+}
+
+body[data-theme="light"] :is(.news-delete-btn, .news-remove-image):is(:hover, :focus-visible) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+body[data-theme="light"] :is(
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .cookie-notice button,
+    .mobile-quick-whatsapp
+) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+body[data-theme="light"] :is(
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .cookie-notice button,
+    .mobile-quick-whatsapp
+):is(:hover, :focus-visible) {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    color: #ffffff;
+}
