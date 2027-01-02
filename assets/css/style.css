@@ -2919,3 +2919,121 @@ body[data-theme="light"] .news-dropzone-empty strong {
 body[data-theme="light"] .news-dropzone-empty small {
     color: #555555;
 }
+
+/* кнопки в модалке новостей в едином стиле сайта */
+.news-modal .button,
+.news-modal .news-pick-btn,
+.news-modal .news-remove-image,
+.news-modal .news-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.news-modal .button-red,
+.news-modal button[type="submit"].button-red {
+    background: var(--red);
+    border: 1px solid var(--red);
+    color: #ffffff;
+}
+
+.news-modal .button-red:hover,
+.news-modal .button-red:focus-visible,
+.news-modal button[type="submit"].button-red:hover,
+.news-modal button[type="submit"].button-red:focus-visible {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    color: #ffffff;
+    outline: none;
+}
+
+.news-modal .button-outline,
+.news-modal .news-pick-btn,
+.news-modal .news-cancel-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+.news-modal .button-outline:hover,
+.news-modal .button-outline:focus-visible,
+.news-modal .news-pick-btn:hover,
+.news-modal .news-pick-btn:focus-visible,
+.news-modal .news-cancel-btn:hover,
+.news-modal .news-cancel-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+    color: #ffffff;
+    outline: none;
+}
+
+.news-modal .news-remove-image {
+    min-height: 36px;
+    padding: 0 14px;
+    background: rgba(224, 22, 37, 0.14);
+    border: 1px solid rgba(224, 22, 37, 0.55);
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.news-modal .news-remove-image:hover,
+.news-modal .news-remove-image:focus-visible {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+    outline: none;
+}
+
+/* светлая тема */
+body[data-theme="light"] .news-modal .button-outline,
+body[data-theme="light"] .news-modal .news-pick-btn,
+body[data-theme="light"] .news-modal .news-cancel-btn {
+    background: #ffffff;
+    border-color: rgba(17, 17, 17, 0.28);
+    color: #111111;
+}
+
+body[data-theme="light"] .news-modal .button-outline:hover,
+body[data-theme="light"] .news-modal .news-pick-btn:hover,
+body[data-theme="light"] .news-modal .news-cancel-btn:hover {
+    background: #141414;
+    border-color: #141414;
+    color: #ffffff;
+}
+
+body[data-theme="light"] .news-modal .news-remove-image {
+    background: #ffffff;
+    border-color: var(--red);
+    color: var(--red);
+}
+
+body[data-theme="light"] .news-modal .news-remove-image:hover,
+body[data-theme="light"] .news-modal .news-remove-image:focus-visible {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+body[data-theme="light"] .news-modal .button-red,
+body[data-theme="light"] .news-modal button[type="submit"].button-red {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+body[data-theme="light"] .news-modal .button-red:hover,
+body[data-theme="light"] .news-modal button[type="submit"].button-red:hover {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    color: #ffffff;
+}
