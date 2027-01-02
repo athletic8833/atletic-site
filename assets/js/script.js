@@ -1279,4 +1279,42 @@
             }
         });
     }
+    (function () {
+    var openBtn = document.getElementById('news-open-modal');
+    var modal = document.getElementById('news-modal');
+    var form = document.getElementById('news-form');
+    if (!openBtn || !modal) return;
+
+    function openModal() {
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+    }
+
+    openBtn.addEventListener('click', openModal);
+
+    modal.addEventListener('click', function (event) {
+        if (event.target.closest('[data-news-close]')) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.hidden) {
+            closeModal();
+        }
+    });
+
+    if (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            // сюда подключите сохранение новости (Supabase / localStorage) и рендер #news-list
+            closeModal();
+        });
+    }
+})();
 })();
