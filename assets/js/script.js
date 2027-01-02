@@ -1117,12 +1117,13 @@
     supabase.auth.getSession().then(function (res) {
         renderSession(res.data ? res.data.session : null);
     });
-})();
-(function () {
+    (function () {
     'use strict';
 
     var THEME_KEY = 'athletic_theme';
     var ACCESS_KEY = 'athletic_access';
+    var NEWS_STORAGE_KEY = 'athletic_club_news_v1';
+    var MAX_NEWS_IMAGE_BYTES = 5 * 1024 * 1024;
 
     var themeBtn = document.getElementById('theme-toggle');
     var themeMeta = document.getElementById('site-theme-color');
@@ -1185,7 +1186,6 @@
     }
 
     function applyAccessState(state) {
-        // взаимно исключающие режимы контрастности
         var hasDark = Boolean(state['contrast-dark']);
         var hasLight = Boolean(state['contrast-light']);
         if (hasDark && hasLight) {
@@ -1215,7 +1215,6 @@
         accessToggle.setAttribute('aria-expanded', String(open));
     }
 
-    // начальное состояние темы
     var savedTheme = readStorage(THEME_KEY);
     applyTheme(savedTheme === 'light' ? 'light' : 'dark');
 
@@ -1227,7 +1226,6 @@
         });
     }
 
-    // начальное состояние версии для слабовидящих
     var accessState = loadAccessState();
     applyAccessState(accessState);
 
@@ -1253,13 +1251,9 @@
                 accessState[mode] = !accessState[mode];
                 if (mode === 'contrast-dark' && accessState[mode]) {
                     accessState['contrast-light'] = false;
-                    applyTheme('dark');
-                    writeStorage(THEME_KEY, 'dark');
                 }
                 if (mode === 'contrast-light' && accessState[mode]) {
                     accessState['contrast-dark'] = false;
-                    applyTheme('light');
-                    writeStorage(THEME_KEY, 'light');
                 }
                 applyAccessState(accessState);
             });
@@ -1279,42 +1273,309 @@
             }
         });
     }
+
+    // модальное окно и лента новостей
     (function () {
-    var openBtn = document.getElementById('news-open-modal');
-    var modal = document.getElementById('news-modal');
-    var form = document.getElementById('news-form');
-    if (!openBtn || !modal) return;
+        var openBtn = document.getElementById('news-open-modal');
+        var modal = document.getElementById('news-modal');
+        var form = document.getElementById('news-form');
+        var listEl = document.getElementById('news-list');
+        var emptyEl = document.getElementById('news-empty');
 
-    function openModal() {
-        modal.hidden = false;
-        document.body.classList.add('modal-open');
-    }
+        var titleInput = document.getElementById('news-title');
+        var dateInput = document.getElementById('news-date');
+        var textInput = document.getElementById('news-text');
 
-    function closeModal() {
-        modal.hidden = true;
-        document.body.classList.remove('modal-open');
-    }
+        var dropzone = document.getElementById('news-dropzone');
+        var dropzoneEmpty = document.getElementById('news-dropzone-empty');
+        var fileInput = document.getElementById('news-image-file');
+        var pickBtn = document.getElementById('news-pick-file');
+        var previewBox = document.getElementById('news-preview');
+        var previewImg = document.getElementById('news-preview-img');
+        var removeBtn = document.getElementById('news-remove-image');
 
-    openBtn.addEventListener('click', openModal);
+        var selectedFile = null;
+        var currentPreviewUrl = '';
 
-    modal.addEventListener('click', function (event) {
-        if (event.target.closest('[data-news-close]')) {
-            closeModal();
+        function escapeHtml(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
-    });
 
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && !modal.hidden) {
-            closeModal();
+        function formatDate(isoDate) {
+            if (!isoDate) return '';
+            var parts = String(isoDate).split('-');
+            if (parts.length === 3) {
+                return parts[2] + '.' + parts[1] + '.' + parts[0];
+            }
+            return isoDate;
         }
-    });
 
-    if (form) {
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            // сюда подключите сохранение новости (Supabase / localStorage) и рендер #news-list
-            closeModal();
+        function loadNews() {
+            var raw = readStorage(NEWS_STORAGE_KEY);
+            if (!raw) return [];
+            try {
+                var parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveNews(items) {
+            try {
+                localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(items));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function clearPreview() {
+            if (currentPreviewUrl) {
+                URL.revokeObjectURL(currentPreviewUrl);
+                currentPreviewUrl = '';
+            }
+            selectedFile = null;
+            if (fileInput) fileInput.value = '';
+            if (previewImg) previewImg.removeAttribute('src');
+            if (previewBox) previewBox.hidden = true;
+            if (dropzoneEmpty) dropzoneEmpty.hidden = false;
+        }
+
+        function setPreviewFile(file) {
+            if (!file) {
+                clearPreview();
+                return;
+            }
+            if (!file.type || file.type.indexOf('image/') !== 0) {
+                window.alert('Выберите изображение (JPG, PNG, WEBP).');
+                return;
+            }
+            if (file.size > MAX_NEWS_IMAGE_BYTES) {
+                window.alert('Размер файла не должен превышать 5 МБ.');
+                return;
+            }
+
+            if (currentPreviewUrl) {
+                URL.revokeObjectURL(currentPreviewUrl);
+                currentPreviewUrl = '';
+            }
+
+            selectedFile = file;
+            currentPreviewUrl = URL.createObjectURL(file);
+            if (previewImg) previewImg.src = currentPreviewUrl;
+            if (dropzoneEmpty) dropzoneEmpty.hidden = true;
+            if (previewBox) previewBox.hidden = false;
+        }
+
+        function renderNews() {
+            if (!listEl) return;
+            var items = loadNews();
+
+            if (!items.length) {
+                listEl.innerHTML = '';
+                if (emptyEl) emptyEl.hidden = false;
+                return;
+            }
+
+            if (emptyEl) emptyEl.hidden = true;
+            listEl.innerHTML = items
+                .map(function (item) {
+                    var mediaHtml = item.image
+                        ? '<div class="news-card-media"><img src="' +
+                          escapeHtml(item.image) +
+                          '" alt="' +
+                          escapeHtml(item.title) +
+                          '" loading="lazy" /></div>'
+                        : '';
+
+                    return (
+                        '<article class="news-card" data-news-id="' +
+                        escapeHtml(item.id) +
+                        '">' +
+                        mediaHtml +
+                        '<div class="news-card-body">' +
+                        '<div class="news-card-meta">' +
+                        '<span class="news-card-date">' +
+                        escapeHtml(formatDate(item.date)) +
+                        '</span>' +
+                        '<button type="button" class="news-delete-btn" data-news-delete="' +
+                        escapeHtml(item.id) +
+                        '">Удалить</button>' +
+                        '</div>' +
+                        '<h3>' +
+                        escapeHtml(item.title) +
+                        '</h3>' +
+                        '<p>' +
+                        escapeHtml(item.text) +
+                        '</p>' +
+                        '</div>' +
+                        '</article>'
+                    );
+                })
+                .join('');
+        }
+
+        function openModal() {
+            if (!modal) return;
+            clearPreview();
+            if (dateInput && !dateInput.value) {
+                dateInput.value = new Date().toISOString().slice(0, 10);
+            }
+            modal.hidden = false;
+            document.body.classList.add('modal-open');
+            if (titleInput) titleInput.focus();
+        }
+
+        function closeModal() {
+            if (!modal) return;
+            modal.hidden = true;
+            document.body.classList.remove('modal-open');
+            clearPreview();
+        }
+
+        function fileToDataUrl(file, callback) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                callback(typeof reader.result === 'string' ? reader.result : '');
+            };
+            reader.onerror = function () {
+                callback('');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        renderNews();
+
+        if (openBtn && modal) {
+            openBtn.hidden = false;
+            openBtn.addEventListener('click', openModal);
+        }
+
+        if (modal) {
+            modal.addEventListener('click', function (event) {
+                if (event.target.closest('[data-news-close]')) {
+                    closeModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && modal && !modal.hidden) {
+                closeModal();
+            }
         });
-    }
+
+        if (pickBtn && fileInput) {
+            pickBtn.addEventListener('click', function (event) {
+                event.stopPropagation();
+                fileInput.click();
+            });
+        }
+
+        if (dropzone && fileInput) {
+            dropzone.addEventListener('click', function (event) {
+                if (event.target.closest('#news-remove-image, #news-pick-file')) return;
+                fileInput.click();
+            });
+
+            dropzone.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    fileInput.click();
+                }
+            });
+
+            ['dragenter', 'dragover'].forEach(function (evName) {
+                dropzone.addEventListener(evName, function (event) {
+                    event.preventDefault();
+                    dropzone.classList.add('is-dragover');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(function (evName) {
+                dropzone.addEventListener(evName, function (event) {
+                    event.preventDefault();
+                    dropzone.classList.remove('is-dragover');
+                });
+            });
+
+            dropzone.addEventListener('drop', function (event) {
+                var dt = event.dataTransfer;
+                if (dt && dt.files && dt.files[0]) {
+                    setPreviewFile(dt.files[0]);
+                }
+            });
+        }
+
+        if (fileInput) {
+            fileInput.addEventListener('change', function () {
+                var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+                setPreviewFile(file);
+            });
+        }
+
+        if (removeBtn) {
+            removeBtn.addEventListener('click', function (event) {
+                event.stopPropagation();
+                clearPreview();
+            });
+        }
+
+        if (listEl) {
+            listEl.addEventListener('click', function (event) {
+                var delBtn = event.target.closest('[data-news-delete]');
+                if (!delBtn) return;
+                var id = delBtn.getAttribute('data-news-delete');
+                var next = loadNews().filter(function (item) {
+                    return item.id !== id;
+                });
+                saveNews(next);
+                renderNews();
+            });
+        }
+
+        if (form) {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                var title = titleInput ? titleInput.value.trim() : '';
+                var date = dateInput ? dateInput.value : '';
+                var text = textInput ? textInput.value.trim() : '';
+                if (!title || !date || !text) return;
+
+                function commitNews(imageDataUrl) {
+                    var items = loadNews();
+                    items.unshift({
+                        id: 'news_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                        title: title,
+                        date: date,
+                        text: text,
+                        image: imageDataUrl || ''
+                    });
+
+                    if (!saveNews(items) && imageDataUrl) {
+                        items[0].image = '';
+                        saveNews(items);
+                        window.alert('Новость сохранена без фото: не хватило места в локальном хранилище.');
+                    }
+
+                    form.reset();
+                    renderNews();
+                    closeModal();
+                }
+
+                if (selectedFile) {
+                    fileToDataUrl(selectedFile, commitNews);
+                } else {
+                    commitNews('');
+                }
+            });
+        }
+    })();
 })();
 })();
