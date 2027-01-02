@@ -2817,3 +2817,41 @@ body[data-theme="light"] .news-modal-close {
     width: 100%;
     padding-left: 0;
 }
+
+/* кнопка добавления новости в едином стиле сайта */
+
+.news-add-trigger.button-red {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    min-height: 42px;
+    padding: 0 20px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.news-add-trigger.button-red:hover,
+.news-add-trigger.button-red:focus-visible {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+body[data-theme="light"] .news-add-trigger.button-red {
+    background: var(--red);
+    background-color: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+body[data-theme="light"] .news-add-trigger.button-red:hover,
+body[data-theme="light"] .news-add-trigger.button-red:focus-visible {
+    background: var(--red-dark);
+    background-color: var(--red-dark);
+    border-color: var(--red-dark);
+    color: #ffffff;
+}
