@@ -1,3 +1,4 @@
+/* переменные и база */
 :root {
     --red: #e01625;
     --red-dark: #b3101c;
@@ -54,13 +55,16 @@ video {
     max-width: 100%;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 .container {
     width: min(var(--container), calc(100% - 64px));
     margin-inline: auto;
 }
 
-/* TOP BAR */
-
+/* верхняя панель */
 .top-bar {
     position: relative;
     z-index: 10002;
@@ -108,58 +112,13 @@ video {
     flex-shrink: 0;
 }
 
-.topbar-cabinet,
-.theme-toggle,
-.header-access-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 34px;
-    padding: 0 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.topbar-cabinet {
-    padding: 0 14px;
-    background: var(--red);
-    color: #ffffff;
-}
-
 .topbar-cabinet::before {
     content: '●';
-    margin-right: 6px;
     font-size: 10px;
-}
-
-.topbar-cabinet:hover,
-.topbar-cabinet:focus-visible {
-    background: var(--red-dark);
 }
 
 .topbar-cabinet.is-auth::before {
     color: #22c55e;
-}
-
-.theme-toggle,
-.header-access-button {
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
-}
-
-.theme-toggle:hover,
-.theme-toggle:focus-visible,
-.header-access-button:hover,
-.header-access-button:focus-visible,
-.header-access-button[aria-expanded='true'] {
-    background: var(--red);
-    border-color: var(--red);
 }
 
 .theme-toggle-icon,
@@ -168,8 +127,7 @@ video {
     line-height: 1;
 }
 
-/* ACCESSIBILITY */
-
+/* панель версии для слабовидящих */
 .header-accessibility {
     position: relative;
 }
@@ -314,8 +272,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     color: #d4d4d8;
 }
 
-/* HEADER */
-
+/* шапка и навигация */
 .header {
     position: relative;
     z-index: 1000;
@@ -330,7 +287,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
 }
 
 .header-inner {
-    min-height: 92px;
+    min-height: 76px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -345,10 +302,10 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
 }
 
 .logo-image {
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
-    flex: 0 0 46px;
+    flex: 0 0 42px;
 }
 
 .site-logo {
@@ -388,14 +345,14 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
 .nav {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     min-width: 0;
 }
 
 .nav > a,
 .dropdown-toggle {
     color: #e5e5e5;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     white-space: nowrap;
     transition: color 0.2s ease;
@@ -414,31 +371,6 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     align-items: center;
     flex-shrink: 0;
 }
-
-.header-button,
-.register-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 0 18px;
-    border-radius: 10px;
-    background: var(--red);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 800;
-    white-space: nowrap;
-    transition: background-color 0.2s ease;
-}
-
-.header-button:hover,
-.header-button:focus-visible,
-.register-button:hover,
-.register-button:focus-visible {
-    background: var(--red-dark);
-}
-
-/* DROPDOWN */
 
 .dropdown {
     position: relative;
@@ -548,8 +480,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     cursor: pointer;
 }
 
-/* HERO */
-
+/* главный экран */
 .hero {
     min-height: 600px;
     position: relative;
@@ -584,6 +515,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
 .hero-content {
     position: relative;
     z-index: 3;
+    width: 100%;
     padding: 64px 0 48px;
 }
 
@@ -643,48 +575,6 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     margin-top: 32px;
 }
 
-.button {
-    min-height: 54px;
-    padding: 0 28px;
-    border-radius: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-size: 13px;
-    font-weight: 800;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.button-red {
-    background: var(--red);
-    color: #ffffff;
-}
-
-.button-red:hover,
-.button-red:focus-visible,
-.button-red:hover *,
-.button-red:focus-visible * {
-    background: var(--red-dark);
-    color: #ffffff;
-}
-
-.button-outline {
-    border: 2px solid rgba(255, 255, 255, 0.78);
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.button-outline:hover,
-.button-outline:focus-visible,
-.button-outline:hover *,
-.button-outline:focus-visible * {
-    background: #141414;
-    color: #ffffff;
-    border-color: #ffffff;
-}
-
 .hero-bottom {
     display: flex;
     align-items: center;
@@ -706,8 +596,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     color: #ffffff;
 }
 
-/* TICKER */
-
+/* бегущая строка */
 .ticker {
     width: 100%;
     max-width: 100%;
@@ -753,20 +642,15 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
 }
 
 @keyframes ticker-scroll {
-    0% {
-        transform: translate3d(0, 0, 0);
-    }
-    100% {
-        transform: translate3d(-50%, 0, 0);
-    }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
 }
 
 .ticker:hover .ticker-track {
     animation-play-state: paused;
 }
 
-/* COMMON SECTIONS */
-
+/* общие секции */
 .section {
     padding: 80px 0;
 }
@@ -809,8 +693,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     color: #f4f4f4;
 }
 
-/* ABOUT */
-
+/* о клубе */
 .about-grid {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -889,8 +772,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     color: #ffffff;
 }
 
-/* DIRECTIONS */
-
+/* направления */
 .section-top {
     display: flex;
     align-items: end;
@@ -968,8 +850,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     color: rgba(255, 255, 255, 0.9);
 }
 
-/* GALLERY */
-
+/* галерея зала */
 .gym-photo {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -999,8 +880,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     letter-spacing: 2px;
 }
 
-/* CHILDREN */
-
+/* детские программы */
 .children-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1024,8 +904,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     margin-bottom: 28px;
 }
 
-/* VALUES */
-
+/* ценности */
 .values h2 {
     margin-bottom: 40px;
 }
@@ -1060,8 +939,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     line-height: 1.65;
 }
 
-/* PARTNERS */
-
+/* партнёры */
 .partner-card {
     display: grid;
     grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1.3fr);
@@ -1112,8 +990,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     line-height: 1.75;
 }
 
-/* SUPPORT & REQUISITES */
-
+/* реквизиты и поддержка */
 .support-intro,
 .documents-intro {
     max-width: 760px;
@@ -1205,36 +1082,13 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     font-size: 13px;
 }
 
-.copy-btn {
-    flex: 0 0 auto;
-    padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.copy-btn:hover,
-.copy-btn:focus-visible,
-.copy-btn:hover *,
-.copy-btn:focus-visible * {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-}
-
 .copy-btn.copied {
     background: #16a34a;
     border-color: #16a34a;
     color: #ffffff;
 }
 
-/* DOCUMENTS */
-
+/* документы */
 .documents-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1281,8 +1135,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     text-align: right;
 }
 
-/* CABINET BANNER */
-
+/* баннер кабинета */
 .cabinet {
     background: var(--red);
     color: #ffffff;
@@ -1317,24 +1170,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     max-width: 440px;
 }
 
-.button-light {
-    background: #141414;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    flex-shrink: 0;
-}
-
-.button-light:hover,
-.button-light:focus-visible,
-.button-light:hover *,
-.button-light:focus-visible * {
-    background: #242424;
-    color: #ffffff;
-    border-color: #ffffff;
-}
-
-/* CONTACTS */
-
+/* контакты */
 .contacts-section h2 {
     margin-bottom: 40px;
 }
@@ -1436,8 +1272,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     font-size: 11px;
 }
 
-/* FOOTER */
-
+/* подвал */
 .footer {
     background: #080808;
     color: #ffffff;
@@ -1503,8 +1338,7 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     color: #ffffff;
 }
 
-/* COOKIE NOTICE */
-
+/* cookie-уведомление */
 .cookie-notice {
     position: fixed;
     left: 16px;
@@ -1526,10 +1360,6 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     line-height: 1.5;
 }
 
-.cookie-notice[hidden] {
-    display: none;
-}
-
 .cookie-notice p {
     margin: 0;
     flex: 1 1 auto;
@@ -1545,25 +1375,633 @@ body.access-contrast-light .accessibility-panel-inner button:nth-of-type(4) {
     color: #ffffff;
 }
 
-.cookie-notice button {
-    flex: 0 0 auto;
-    padding: 10px 20px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--red);
-    color: #ffffff;
-    font-size: 13px;
+/* новости */
+.news-section {
+    background: #0d0d0d;
+    color: #f4f4f4;
+    border-bottom: 1px solid var(--line);
+}
+
+.news-header-row {
+    align-items: center;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+    background: #171717;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.26);
+}
+
+.news-card-media {
+    aspect-ratio: 16 / 9;
+    background: #111111;
+    overflow: hidden;
+}
+
+.news-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.news-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    flex: 1 1 auto;
+}
+
+.news-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.news-card-date {
+    color: var(--red);
+    font-size: 11px;
     font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.news-card h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.news-card p {
+    color: #c4c4c4;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+.news-empty {
+    color: #b3b3b3;
+    font-size: 15px;
+}
+
+/* модалка новостей и дропзона */
+.news-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 25000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.news-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.news-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(540px, 100%);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 24px;
+    background: #151515;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.news-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.news-modal-head h3 {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.news-modal-close {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
     cursor: pointer;
 }
 
-.cookie-notice button:hover,
-.cookie-notice button:focus-visible {
-    background: var(--red-dark);
+.news-modal-close:hover {
+    background: var(--red);
+    border-color: var(--red);
 }
 
-/* ACCESSIBILITY MODES */
+.news-form {
+    display: grid;
+    gap: 14px;
+}
 
+.news-form label,
+.news-upload-field {
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #d4d4d8;
+}
+
+.news-form input,
+.news-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: #0d0d0d;
+    color: #f3f3f3;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.news-form input:focus,
+.news-form textarea:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+.news-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.news-dropzone {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.24);
+    background: #0d0d0d;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.news-dropzone:hover,
+.news-dropzone:focus-visible,
+.news-dropzone.is-dragover {
+    border-color: var(--red);
+    background: rgba(224, 22, 37, 0.08);
+    outline: none;
+}
+
+.news-dropzone-empty {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+}
+
+.news-dropzone-empty strong {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.news-dropzone-empty small {
+    font-size: 12px;
+    color: #a1a1aa;
+}
+
+.news-preview {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    width: 100%;
+}
+
+.news-preview img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.news-preview img:not([src]),
+.news-preview img[src=''] {
+    display: none;
+}
+
+/* единый стиль кнопок */
+:is(
+    .button,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .theme-toggle,
+    .header-access-button,
+    .news-add-trigger,
+    .news-delete-btn,
+    .news-pick-btn,
+    .news-remove-image,
+    .news-cancel-btn,
+    .cookie-notice button,
+    .copy-btn,
+    .mobile-quick-bar a
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+:is(
+    .button,
+    .header-button,
+    .register-button,
+    .news-add-trigger,
+    .news-modal .button,
+    .news-modal .news-pick-btn,
+    .news-modal .news-cancel-btn,
+    .cookie-notice button,
+    .mobile-quick-bar a
+) {
+    min-height: 44px;
+    padding: 0 22px;
+}
+
+:is(
+    .topbar-cabinet,
+    .theme-toggle,
+    .header-access-button,
+    .news-delete-btn,
+    .news-remove-image,
+    .copy-btn
+) {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+}
+
+:is(
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .cookie-notice button,
+    .mobile-quick-whatsapp
+) {
+    background: var(--red);
+    border: 1px solid var(--red);
+    color: #ffffff;
+}
+
+:is(
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .cookie-notice button,
+    .mobile-quick-whatsapp
+):is(:hover, :focus-visible) {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+:is(
+    .button-outline,
+    .theme-toggle,
+    .header-access-button,
+    .news-pick-btn,
+    .news-cancel-btn,
+    .copy-btn,
+    .mobile-quick-call
+) {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+:is(
+    .button-outline,
+    .theme-toggle,
+    .header-access-button,
+    .news-pick-btn,
+    .news-cancel-btn,
+    .copy-btn,
+    .mobile-quick-call
+):is(:hover, :focus-visible) {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.button-light {
+    background: #141414;
+    border: 1px solid #141414;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.button-light:is(:hover, :focus-visible) {
+    background: #242424;
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+:is(.news-delete-btn, .news-remove-image) {
+    background: rgba(224, 22, 37, 0.14);
+    border: 1px solid rgba(224, 22, 37, 0.55);
+    color: #ffffff;
+}
+
+:is(.news-delete-btn, .news-remove-image):is(:hover, :focus-visible) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+    outline: none;
+}
+
+/* светлая тема */
+body[data-theme='light'],
+body[data-theme='light'] main,
+body[data-theme='light'] section,
+body[data-theme='light'] header,
+body[data-theme='light'] footer,
+body[data-theme='light'] nav,
+body[data-theme='light'] .top-bar,
+body[data-theme='light'] .header,
+body[data-theme='light'] .nav,
+body[data-theme='light'] .nav.open,
+body[data-theme='light'] .dropdown-menu,
+body[data-theme='light'] .hero,
+body[data-theme='light'] .about,
+body[data-theme='light'] .directions,
+body[data-theme='light'] .gym-gallery,
+body[data-theme='light'] .children-section,
+body[data-theme='light'] .values,
+body[data-theme='light'] .partners-section,
+body[data-theme='light'] .support-section,
+body[data-theme='light'] .document-gallery-section,
+body[data-theme='light'] .documents,
+body[data-theme='light'] .contacts-section,
+body[data-theme='light'] .footer,
+body[data-theme='light'] .mobile-quick-bar,
+body[data-theme='light'] .cookie-notice,
+body[data-theme='light'] .accessibility-panel,
+body[data-theme='light'] .accessibility-panel-inner,
+body[data-theme='light'] .news-section,
+body[data-theme='light'] .news-card,
+body[data-theme='light'] .news-modal-dialog {
+    background: #ffffff;
+    background-color: #ffffff;
+    color: #111111;
+    border-color: rgba(17, 17, 17, 0.16);
+}
+
+body[data-theme='light'] .hero-image {
+    opacity: 0.14;
+}
+
+body[data-theme='light'] .hero-bg {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+body[data-theme='light'] .hero-label {
+    background: rgba(17, 17, 17, 0.06);
+    color: #111111;
+}
+
+body[data-theme='light'] .about-caption,
+body[data-theme='light'] .gallery-caption,
+body[data-theme='light'] .news-dropzone-empty small {
+    color: #555555;
+}
+
+body[data-theme='light'] .direction-card:not(.direction-card-red),
+body[data-theme='light'] .partner-card,
+body[data-theme='light'] .requisites-card,
+body[data-theme='light'] .donation-card,
+body[data-theme='light'] .support-gallery figure,
+body[data-theme='light'] .document-photo-grid a,
+body[data-theme='light'] .contacts-map,
+body[data-theme='light'] .about-image {
+    background: #ffffff;
+    color: #111111;
+    border-color: rgba(17, 17, 17, 0.16);
+}
+
+body[data-theme='light'] .news-dropzone {
+    background: #f6f6f6;
+    border-color: rgba(17, 17, 17, 0.25);
+}
+
+body[data-theme='light'] .news-form input,
+body[data-theme='light'] .news-form textarea {
+    background: #f6f6f6;
+    color: #111111;
+    border-color: rgba(17, 17, 17, 0.22);
+}
+
+body[data-theme='light'] :is(h1, h2, h3, h4, h5, h6, p, span, li, strong, small, dt, dd, label, figcaption, td, th, a, button) {
+    color: #111111;
+}
+
+body[data-theme='light'] :is(
+    .section-label,
+    .contact-label,
+    .foundation-year,
+    .text-link,
+    .document-link > span,
+    .value-item > span,
+    .direction-number,
+    .direction-icon,
+    .document-photo-grid span,
+    .hero h1 span,
+    .section h2 span,
+    .top-bar-contacts a::before,
+    .footer-column h4,
+    .news-card-date,
+    .document-link:hover,
+    .document-link:hover strong,
+    .contact-item a:hover
+) {
+    color: var(--red);
+}
+
+body[data-theme='light'] :is(
+    .red-dot,
+    .direction-card-red,
+    .cabinet,
+    .ticker,
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .mobile-quick-whatsapp,
+    .cookie-notice button
+) {
+    background: var(--red);
+    background-color: var(--red);
+    color: #ffffff;
+    border-color: var(--red);
+}
+
+body[data-theme='light'] :is(
+    .direction-card-red,
+    .cabinet,
+    .ticker,
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .mobile-quick-whatsapp,
+    .cookie-notice button
+) :is(h2, h3, p, span, i, a) {
+    color: #ffffff;
+}
+
+body[data-theme='light'] .topbar-cabinet::before {
+    color: #ffffff;
+}
+
+body[data-theme='light'] :is(
+    .button-red,
+    .header-button,
+    .register-button,
+    .topbar-cabinet,
+    .news-add-trigger,
+    .mobile-quick-whatsapp,
+    .cookie-notice button
+):hover {
+    background: var(--red-dark);
+    background-color: var(--red-dark);
+    border-color: var(--red-dark);
+}
+
+body[data-theme='light'] .button-light {
+    background: #141414;
+    color: #ffffff;
+    border-color: #141414;
+}
+
+body[data-theme='light'] .button-light:hover,
+body[data-theme='light'] .button-light:focus-visible {
+    background: #242424;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+body[data-theme='light'] :is(
+    .header-access-button,
+    .theme-toggle,
+    .button-outline,
+    .news-pick-btn,
+    .news-cancel-btn,
+    .social-links a,
+    .footer-social-links a,
+    .copy-btn,
+    .accessibility-panel button,
+    .news-modal-close
+) {
+    background: #ffffff;
+    color: #111111;
+    border-color: rgba(17, 17, 17, 0.28);
+}
+
+body[data-theme='light'] :is(
+    .header-access-button,
+    .theme-toggle,
+    .social-links a,
+    .footer-social-links a,
+    .copy-btn,
+    .dropdown-menu a,
+    .news-modal-close
+):hover {
+    background: var(--red);
+    color: #ffffff;
+    border-color: var(--red);
+}
+
+body[data-theme='light'] :is(.button-outline, .news-pick-btn, .news-cancel-btn):hover {
+    background: #141414;
+    color: #ffffff;
+    border-color: #141414;
+}
+
+body[data-theme='light'] :is(.news-delete-btn, .news-remove-image) {
+    background: #ffffff;
+    border-color: var(--red);
+    color: var(--red);
+}
+
+body[data-theme='light'] :is(.news-delete-btn, .news-remove-image):is(:hover, :focus-visible) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+body[data-theme='light'] :is(
+    .values-list,
+    .value-item,
+    .documents-grid,
+    .document-link,
+    .requisites-list > div,
+    .footer-bottom
+) {
+    border-color: rgba(17, 17, 17, 0.16);
+}
+
+/* режимы доступности (поверх светлой/тёмной темы) */
 html:has(body.access-font-large) {
     font-size: 19px;
 }
@@ -1585,252 +2023,46 @@ iframe {
     transition: opacity 0.35s ease, filter 0.35s ease, visibility 0.35s ease;
 }
 
-body.access-hide-images img,
-body.access-hide-images video,
-body.access-hide-images iframe {
-    opacity: 0;
-    visibility: hidden;
-}
-
-body.access-contrast-light,
-body.access-contrast-light :not(img):not(video):not(iframe):not(.accessibility-panel) {
-    background-color: #ffffff;
-    color: #000000;
-    border-color: #000000;
-    box-shadow: none;
+body.access-hide-images :is(img, video, iframe, .hero-image, .news-card-media) {
+    opacity: 0 !important;
+    visibility: hidden !important;
 }
 
 body.access-contrast-dark,
-body.access-contrast-dark :not(img):not(video):not(iframe):not(.accessibility-panel) {
-    background-color: #000000;
-    color: #ffffff;
-    border-color: #ffffff;
-    box-shadow: none;
+body.access-contrast-dark :is(main, section, header, footer, nav, article, aside, div, p, span, a, li, h1, h2, h3, h4, dt, dd, label, button) {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    box-shadow: none !important;
 }
 
-body.access-contrast-light .accessibility-panel,
-body.access-contrast-light .accessibility-panel * {
-    background-color: #ffffff;
-    color: #111111;
-    border-color: #111111;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+body.access-contrast-light,
+body.access-contrast-light :is(main, section, header, footer, nav, article, aside, div, p, span, a, li, h1, h2, h3, h4, dt, dd, label, button) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
 }
 
 body.access-contrast-dark .accessibility-panel,
 body.access-contrast-dark .accessibility-panel * {
-    background-color: #000000;
-    color: #ffffff;
-    border-color: #ffffff;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
 }
 
-body.access-contrast-dark :is(.info-table, .data-table) th,
-body.access-contrast-dark :is(.info-table, .data-table) td {
-    border-color: #ffffff;
-    color: #ffffff;
+body.access-contrast-light .accessibility-panel,
+body.access-contrast-light .accessibility-panel * {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border-color: #111111 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
 }
 
-body.access-contrast-light :is(.info-table, .data-table) th,
-body.access-contrast-light :is(.info-table, .data-table) td {
-    border-color: #000000;
-    color: #000000;
-}
-
-/* LIGHT THEME */
-
-body[data-theme="light"],
-body[data-theme="light"] main,
-body[data-theme="light"] section,
-body[data-theme="light"] header,
-body[data-theme="light"] footer,
-body[data-theme="light"] nav,
-body[data-theme="light"] .top-bar,
-body[data-theme="light"] .header,
-body[data-theme="light"] .nav,
-body[data-theme="light"] .nav.open,
-body[data-theme="light"] .dropdown-menu,
-body[data-theme="light"] .hero,
-body[data-theme="light"] .about,
-body[data-theme="light"] .directions,
-body[data-theme="light"] .gym-gallery,
-body[data-theme="light"] .children-section,
-body[data-theme="light"] .values,
-body[data-theme="light"] .partners-section,
-body[data-theme="light"] .support-section,
-body[data-theme="light"] .document-gallery-section,
-body[data-theme="light"] .documents,
-body[data-theme="light"] .contacts-section,
-body[data-theme="light"] .footer,
-body[data-theme="light"] .mobile-quick-bar,
-body[data-theme="light"] .cookie-notice,
-body[data-theme="light"] .accessibility-panel,
-body[data-theme="light"] .accessibility-panel-inner {
-    background: #ffffff;
-    background-color: #ffffff;
-    color: #111111;
-    border-color: rgba(17, 17, 17, 0.16);
-}
-
-body[data-theme="light"] .hero-image {
-    opacity: 0.14;
-}
-
-body[data-theme="light"] .hero-bg {
-    background: rgba(255, 255, 255, 0.92);
-}
-
-body[data-theme="light"] .hero-label {
-    background: rgba(17, 17, 17, 0.06);
-    color: #111111;
-}
-
-body[data-theme="light"] .about-caption,
-body[data-theme="light"] .gallery-caption {
-    color: #555555;
-}
-
-body[data-theme="light"] .direction-card:not(.direction-card-red),
-body[data-theme="light"] .partner-card,
-body[data-theme="light"] .requisites-card,
-body[data-theme="light"] .donation-card,
-body[data-theme="light"] .support-gallery figure,
-body[data-theme="light"] .document-photo-grid a,
-body[data-theme="light"] .contacts-map,
-body[data-theme="light"] .about-image {
-    background: #ffffff;
-    color: #111111;
-    border-color: rgba(17, 17, 17, 0.16);
-}
-
-body[data-theme="light"] :is(h1, h2, h3, h4, h5, h6, p, span, li, strong, small, dt, dd, label, figcaption, td, th, a, button) {
-    color: #111111;
-}
-
-body[data-theme="light"] :is(
-    .section-label,
-    .contact-label,
-    .foundation-year,
-    .text-link,
-    .document-link > span,
-    .value-item > span,
-    .direction-number,
-    .direction-icon,
-    .document-photo-grid span,
-    .hero h1 span,
-    .section h2 span,
-    .top-bar-contacts a::before,
-    .footer-column h4,
-    .document-link:hover,
-    .document-link:hover strong,
-    .contact-item a:hover
-) {
-    color: var(--red);
-}
-
-body[data-theme="light"] :is(
-    .red-dot,
-    .direction-card-red,
-    .cabinet,
-    .ticker,
-    .button-red,
-    .header-button,
-    .topbar-cabinet,
-    .mobile-quick-whatsapp,
-    .cookie-notice button
-) {
-    background: var(--red);
-    background-color: var(--red);
-    color: #ffffff;
-    border-color: var(--red);
-}
-
-body[data-theme="light"] :is(
-    .direction-card-red,
-    .cabinet,
-    .ticker,
-    .button-red,
-    .header-button,
-    .topbar-cabinet,
-    .mobile-quick-whatsapp,
-    .cookie-notice button
-) :is(h2, h3, p, span, i, a) {
-    color: #ffffff;
-}
-
-body[data-theme="light"] .topbar-cabinet::before {
-    color: #ffffff;
-}
-
-body[data-theme="light"] :is(.button-red, .header-button, .topbar-cabinet, .mobile-quick-whatsapp, .cookie-notice button):hover {
-    background: var(--red-dark);
-    background-color: var(--red-dark);
-    border-color: var(--red-dark);
-}
-
-body[data-theme="light"] .button-light {
-    background: #141414;
-    color: #ffffff;
-    border-color: #141414;
-}
-
-body[data-theme="light"] .button-light:hover,
-body[data-theme="light"] .button-light:focus-visible,
-body[data-theme="light"] .button-light:hover *,
-body[data-theme="light"] .button-light:focus-visible * {
-    background: #242424;
-    color: #ffffff;
-    border-color: #ffffff;
-}
-
-body[data-theme="light"] :is(
-    .header-access-button,
-    .theme-toggle,
-    .button-outline,
-    .social-links a,
-    .footer-social-links a,
-    .copy-btn,
-    .accessibility-panel button
-) {
-    background: #ffffff;
-    color: #111111;
-    border-color: rgba(17, 17, 17, 0.28);
-}
-
-body[data-theme="light"] :is(
-    .header-access-button,
-    .theme-toggle,
-    .social-links a,
-    .footer-social-links a,
-    .copy-btn,
-    .dropdown-menu a
-):hover {
-    background: var(--red);
-    color: #ffffff;
-    border-color: var(--red);
-}
-
-body[data-theme="light"] .button-outline:hover,
-body[data-theme="light"] .button-outline:hover * {
-    background: #141414;
-    color: #ffffff;
-    border-color: #141414;
-}
-
-body[data-theme="light"] :is(
-    .values-list,
-    .value-item,
-    .documents-grid,
-    .document-link,
-    .requisites-list > div,
-    .footer-bottom
-) {
-    border-color: rgba(17, 17, 17, 0.16);
-}
-
-/* RESPONSIVE */
-
+/* адаптив */
 @media (max-width: 1180px) {
     .header-inner {
         gap: 14px;
@@ -1850,13 +2082,15 @@ body[data-theme="light"] :is(
         font-size: 12px;
     }
 
-    .header-button {
-        padding: 0 14px;
-    }
-
     .about-grid,
     .children-grid {
         gap: 40px;
+    }
+}
+
+@media (max-width: 960px) {
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2177,6 +2411,7 @@ body[data-theme="light"] :is(
     .about-grid,
     .children-grid,
     .direction-grid,
+    .news-grid,
     .contacts-grid,
     .documents-grid,
     .cabinet-inner {
@@ -2247,30 +2482,6 @@ body[data-theme="light"] :is(
         border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .mobile-quick-bar a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        min-height: 44px;
-        padding: 8px 10px;
-        border-radius: 8px;
-        color: #ffffff;
-        font-size: 13px;
-        font-weight: 700;
-        text-align: center;
-    }
-
-    .mobile-quick-call {
-        background: #242424;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .mobile-quick-whatsapp {
-        background: var(--red);
-        border: 1px solid var(--red);
-    }
-
     .cookie-notice {
         flex-direction: column;
         align-items: stretch;
@@ -2281,6 +2492,18 @@ body[data-theme="light"] :is(
     }
 
     .cookie-notice button {
+        width: 100%;
+    }
+
+    .news-add-trigger {
+        width: 100%;
+    }
+
+    .news-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .news-form-actions .button {
         width: 100%;
     }
 
@@ -2340,8 +2563,8 @@ body[data-theme="light"] :is(
 }
 
 .mobile-quick-bar a.mobile-quick-call,
-body[data-theme="light"] .mobile-quick-bar a.mobile-quick-call,
-body[data-theme="light"] .mobile-quick-bar a.mobile-quick-call * {
+body[data-theme='light'] .mobile-quick-bar a.mobile-quick-call,
+body[data-theme='light'] .mobile-quick-bar a.mobile-quick-call * {
     background: #242424;
     background-color: #242424;
     color: #ffffff;
@@ -2350,8 +2573,8 @@ body[data-theme="light"] .mobile-quick-bar a.mobile-quick-call * {
 
 .mobile-quick-bar a.mobile-quick-call:hover,
 .mobile-quick-bar a.mobile-quick-call:focus-visible,
-body[data-theme="light"] .mobile-quick-bar a.mobile-quick-call:hover,
-body[data-theme="light"] .mobile-quick-bar a.mobile-quick-call:focus-visible {
+body[data-theme='light'] .mobile-quick-bar a.mobile-quick-call:hover,
+body[data-theme='light'] .mobile-quick-bar a.mobile-quick-call:focus-visible {
     background: #333333;
     background-color: #333333;
     color: #ffffff;
@@ -2373,911 +2596,4 @@ body[data-theme="light"] .mobile-quick-bar a.mobile-quick-call:focus-visible {
         animation-duration: 0.01ms;
         transition-duration: 0.01ms;
     }
-}
-
-.top-bar > .container,
-.header > .container,
-.hero > .container {
-    max-width: 1140px;
-}
-
-.top-bar-inner,
-.header-inner {
-    padding-inline: 0;
-}
-
-.header .nav {
-    flex: 0 1 auto;
-    justify-content: flex-start;
-    gap: 14px;
-}
-
-.header .nav > a,
-.header .dropdown-toggle {
-    font-size: 12.5px;
-}
-
-.top-bar > .container,
-.header > .container {
-    width: auto;
-    max-width: calc(100% - 48px);
-    margin: 0 24px;
-}
-
-.header .nav {
-    gap: 10px;
-}
-
-.header .nav > a,
-.header .dropdown-toggle {
-    font-size: 12px;
-}
-/* NEWS */
-
-.news-section {
-    background: #0d0d0d;
-    color: #f4f4f4;
-    border-bottom: 1px solid var(--line);
-}
-
-.news-header-row {
-    align-items: center;
-}
-
-.news-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.news-card {
-    display: flex;
-    flex-direction: column;
-    background: #171717;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.news-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.26);
-}
-
-.news-card-media {
-    aspect-ratio: 16 / 9;
-    background: #111111;
-    overflow: hidden;
-}
-
-.news-card-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.news-card-body {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 20px;
-    flex: 1 1 auto;
-}
-
-.news-card-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.news-card-date {
-    color: var(--red);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.news-delete-btn {
-    padding: 4px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 6px;
-    background: transparent;
-    color: #b3b3b3;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.news-delete-btn:hover,
-.news-delete-btn:focus-visible {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-}
-
-.news-card h3 {
-    font-size: 19px;
-    line-height: 1.3;
-    color: #ffffff;
-}
-
-.news-card p {
-    color: #c4c4c4;
-    font-size: 14px;
-    line-height: 1.65;
-    white-space: pre-line;
-}
-
-.news-empty {
-    color: #b3b3b3;
-    font-size: 15px;
-}
-
-/* NEWS MODAL */
-
-.news-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 25000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-}
-
-.news-modal[hidden] {
-    display: none;
-}
-
-.news-modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-}
-
-.news-modal-dialog {
-    position: relative;
-    z-index: 1;
-    width: min(540px, 100%);
-    max-height: calc(100dvh - 32px);
-    overflow-y: auto;
-    padding: 24px;
-    background: #151515;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-}
-
-.news-modal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.news-modal-head h3 {
-    font-size: 20px;
-    color: #ffffff;
-}
-
-.news-modal-close {
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.news-modal-close:hover {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-.news-form {
-    display: grid;
-    gap: 14px;
-}
-
-.news-form label {
-    display: grid;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #d4d4d8;
-}
-
-.news-form input,
-.news-form textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 8px;
-    background: #0d0d0d;
-    color: #f3f3f3;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 400;
-}
-
-.news-form input:focus,
-.news-form textarea:focus {
-    outline: none;
-    border-color: var(--red);
-}
-
-.news-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 6px;
-}
-
-/* Светлая тема для новостей */
-
-body[data-theme="light"] .news-section,
-body[data-theme="light"] .news-card,
-body[data-theme="light"] .news-modal-dialog {
-    background: #ffffff;
-    color: #111111;
-    border-color: rgba(17, 17, 17, 0.16);
-}
-
-body[data-theme="light"] .news-card-date {
-    color: var(--red);
-}
-
-body[data-theme="light"] .news-form input,
-body[data-theme="light"] .news-form textarea {
-    background: #f6f6f6;
-    color: #111111;
-    border-color: rgba(17, 17, 17, 0.22);
-}
-
-body[data-theme="light"] .news-delete-btn,
-body[data-theme="light"] .news-modal-close {
-    background: #ffffff;
-    color: #111111;
-    border-color: rgba(17, 17, 17, 0.24);
-}
-
-@media (max-width: 960px) {
-    .news-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 767px) {
-    .news-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .news-add-trigger {
-        width: 100%;
-    }
-
-    .news-form-actions {
-        flex-direction: column-reverse;
-    }
-
-    .news-form-actions .button {
-        width: 100%;
-    }
-}
-.news-upload-field {
-    display: grid;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #d4d4d8;
-}
-
-.news-dropzone {
-    position: relative;
-    border: 1.5px dashed rgba(255, 255, 255, 0.24);
-    border-radius: 12px;
-    padding: 18px;
-    background: #0d0d0d;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.news-dropzone:hover,
-.news-dropzone:focus-visible,
-.news-dropzone.is-dragover {
-    border-color: var(--red);
-    background: rgba(224, 22, 37, 0.08);
-    outline: none;
-}
-
-.news-dropzone-empty {
-    display: grid;
-    gap: 6px;
-    justify-items: center;
-}
-
-.news-dropzone-empty strong {
-    font-size: 14px;
-    color: #ffffff;
-}
-
-.news-dropzone-empty small {
-    font-size: 12px;
-    color: #a1a1aa;
-}
-
-.news-pick-btn {
-    min-height: 38px;
-    padding: 0 16px;
-    margin-top: 6px;
-    font-size: 12px;
-}
-
-.news-preview {
-    display: grid;
-    gap: 10px;
-    justify-items: center;
-}
-
-.news-preview img {
-    width: 100%;
-    max-height: 220px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.header-inner {
-    min-height: 68px; /* было 92px */
-}
-
-.logo-image {
-    width: 40px;  /* было 46px */
-    height: 40px;
-    flex: 0 0 40px;
-}
-
-.header-button,
-.register-button {
-    min-height: 36px; /* было 42px */
-    padding: 0 16px;
-}
-
-.top-bar > .container,
-.header > .container,
-.hero > .container {
-    max-width: 1140px;
-}
-
-.top-bar-inner,
-.header-inner {
-    padding-inline: 0;
-}
-
-.header .nav {
-    flex: 0 1 auto;
-    justify-content: flex-start;
-    gap: 14px;
-}
-
-.header .nav > a,
-.header .dropdown-toggle {
-    font-size: 12.5px;
-}
-
-.top-bar > .container,
-.header > .container {
-    width: auto;
-    max-width: calc(100% - 48px);
-    margin: 0 24px;
-}
-
-.header .nav {
-    gap: 10px;
-}
-
-.header .nav > a,
-.header .dropdown-toggle {
-    font-size: 12px;
-}
-```[cite: 3]
-
-После удаления `.header-inner` снова будет использовать базовые правила: `justify-content: space-between`, логотип слева, навигация по центру с нормальными отступами, кнопка «Связаться» справа, а все секции (включая `.hero` и `.top-bar`) выровняются по одной ширине `1240px`[cite: 3].
-
-Если на средних экранах (около 1280px) меню всё равно окажется тесноватым из-за длинного пункта «Сведения об образовательной деятельности», можно просто сократить отступ между ссылками или размер шрифта:
-
-```css
-.header .nav {
-    gap: 12px;
-}
-
-.header .nav > a,
-.header .dropdown-toggle {
-    font-size: 12.5px;
-}
-
-.hero > .container {
-    width: min(var(--container), calc(100% - 64px));
-    max-width: var(--container);
-    margin-inline: auto;
-}
-
-.hero-content {
-    width: 100%;
-    padding-left: 0;
-}
-
-/* кнопка добавления новости в едином стиле сайта */
-
-.news-add-trigger.button-red {
-    border: 1px solid transparent;
-    border-radius: 10px;
-    min-height: 42px;
-    padding: 0 20px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    cursor: pointer;
-    box-shadow: none;
-}
-
-.news-add-trigger.button-red:hover,
-.news-add-trigger.button-red:focus-visible {
-    background: var(--red-dark);
-    border-color: var(--red-dark);
-    color: #ffffff;
-    transform: translateY(-1px);
-    outline: none;
-}
-
-body[data-theme="light"] .news-add-trigger.button-red {
-    background: var(--red);
-    background-color: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-}
-
-body[data-theme="light"] .news-add-trigger.button-red:hover,
-body[data-theme="light"] .news-add-trigger.button-red:focus-visible {
-    background: var(--red-dark);
-    background-color: var(--red-dark);
-    border-color: var(--red-dark);
-    color: #ffffff;
-}
-
-/* аккуратная зона загрузки фото для новостей */
-.news-dropzone {
-    display: grid;
-    gap: 14px;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1.5px dashed rgba(255, 255, 255, 0.24);
-    background: #0d0d0d;
-    text-align: center;
-}
-
-.news-dropzone-empty[hidden],
-.news-preview[hidden],
-.news-preview img:not([src]),
-.news-preview img[src=""] {
-    display: none;
-}
-
-.news-dropzone-empty {
-    display: grid;
-    gap: 6px;
-    justify-items: center;
-}
-
-.news-pick-btn {
-    min-height: 38px;
-    padding: 0 18px;
-    border-radius: 10px;
-    margin-top: 6px;
-}
-
-.news-preview {
-    display: grid;
-    gap: 12px;
-    justify-items: center;
-    width: 100%;
-}
-
-.news-preview img {
-    width: 100%;
-    max-height: 240px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.news-remove-image {
-    padding: 8px 14px;
-    border-radius: 8px;
-}
-
-body[data-theme="light"] .news-dropzone {
-    background: #f6f6f6;
-    border-color: rgba(17, 17, 17, 0.25);
-}
-
-body[data-theme="light"] .news-dropzone-empty strong {
-    color: #111111;
-}
-
-body[data-theme="light"] .news-dropzone-empty small {
-    color: #555555;
-}
-
-/* кнопки в модалке новостей в едином стиле сайта */
-.news-modal .button,
-.news-modal .news-pick-btn,
-.news-modal .news-remove-image,
-.news-modal .news-cancel-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 0 18px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    line-height: 1.2;
-    cursor: pointer;
-    box-shadow: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.news-modal .button-red,
-.news-modal button[type="submit"].button-red {
-    background: var(--red);
-    border: 1px solid var(--red);
-    color: #ffffff;
-}
-
-.news-modal .button-red:hover,
-.news-modal .button-red:focus-visible,
-.news-modal button[type="submit"].button-red:hover,
-.news-modal button[type="submit"].button-red:focus-visible {
-    background: var(--red-dark);
-    border-color: var(--red-dark);
-    color: #ffffff;
-    outline: none;
-}
-
-.news-modal .button-outline,
-.news-modal .news-pick-btn,
-.news-modal .news-cancel-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #ffffff;
-}
-
-.news-modal .button-outline:hover,
-.news-modal .button-outline:focus-visible,
-.news-modal .news-pick-btn:hover,
-.news-modal .news-pick-btn:focus-visible,
-.news-modal .news-cancel-btn:hover,
-.news-modal .news-cancel-btn:focus-visible {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: #ffffff;
-    color: #ffffff;
-    outline: none;
-}
-
-.news-modal .news-remove-image {
-    min-height: 36px;
-    padding: 0 14px;
-    background: rgba(224, 22, 37, 0.14);
-    border: 1px solid rgba(224, 22, 37, 0.55);
-    color: #ffffff;
-    font-size: 12px;
-}
-
-.news-modal .news-remove-image:hover,
-.news-modal .news-remove-image:focus-visible {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-    outline: none;
-}
-
-/* светлая тема */
-body[data-theme="light"] .news-modal .button-outline,
-body[data-theme="light"] .news-modal .news-pick-btn,
-body[data-theme="light"] .news-modal .news-cancel-btn {
-    background: #ffffff;
-    border-color: rgba(17, 17, 17, 0.28);
-    color: #111111;
-}
-
-body[data-theme="light"] .news-modal .button-outline:hover,
-body[data-theme="light"] .news-modal .news-pick-btn:hover,
-body[data-theme="light"] .news-modal .news-cancel-btn:hover {
-    background: #141414;
-    border-color: #141414;
-    color: #ffffff;
-}
-
-body[data-theme="light"] .news-modal .news-remove-image {
-    background: #ffffff;
-    border-color: var(--red);
-    color: var(--red);
-}
-
-body[data-theme="light"] .news-modal .news-remove-image:hover,
-body[data-theme="light"] .news-modal .news-remove-image:focus-visible {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-}
-
-body[data-theme="light"] .news-modal .button-red,
-body[data-theme="light"] .news-modal button[type="submit"].button-red {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-}
-
-body[data-theme="light"] .news-modal .button-red:hover,
-body[data-theme="light"] .news-modal button[type="submit"].button-red:hover {
-    background: var(--red-dark);
-    border-color: var(--red-dark);
-    color: #ffffff;
-}
-
-/* единый стиль всех кнопок главной страницы */
-:is(
-    .button,
-    .header-button,
-    .register-button,
-    .topbar-cabinet,
-    .theme-toggle,
-    .header-access-button,
-    .news-add-trigger,
-    .news-delete-btn,
-    .news-pick-btn,
-    .news-remove-image,
-    .news-cancel-btn,
-    .cookie-notice button,
-    .copy-btn,
-    .mobile-quick-bar a
-) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    line-height: 1.2;
-    box-shadow: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-/* базовые размеры: основные и компактные кнопки */
-:is(
-    .button,
-    .header-button,
-    .register-button,
-    .news-add-trigger,
-    .news-modal .button,
-    .news-modal .news-pick-btn,
-    .news-modal .news-cancel-btn,
-    .cookie-notice button,
-    .mobile-quick-bar a
-) {
-    min-height: 44px;
-    padding: 0 22px;
-}
-
-:is(
-    .topbar-cabinet,
-    .theme-toggle,
-    .header-access-button,
-    .news-delete-btn,
-    .news-remove-image,
-    .copy-btn
-) {
-    min-height: 36px;
-    padding: 0 14px;
-    font-size: 12px;
-}
-
-/* красные акцентные кнопки */
-:is(
-    .button-red,
-    .header-button,
-    .register-button,
-    .topbar-cabinet,
-    .news-add-trigger,
-    .cookie-notice button,
-    .mobile-quick-whatsapp
-) {
-    background: var(--red);
-    border: 1px solid var(--red);
-    color: #ffffff;
-}
-
-:is(
-    .button-red,
-    .header-button,
-    .register-button,
-    .topbar-cabinet,
-    .news-add-trigger,
-    .cookie-notice button,
-    .mobile-quick-whatsapp
-):is(:hover, :focus-visible) {
-    background: var(--red-dark);
-    border-color: var(--red-dark);
-    color: #ffffff;
-    transform: translateY(-1px);
-    outline: none;
-}
-
-/* второстепенные (контурные) кнопки */
-:is(
-    .button-outline,
-    .theme-toggle,
-    .header-access-button,
-    .news-pick-btn,
-    .news-cancel-btn,
-    .copy-btn,
-    .mobile-quick-call
-) {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #ffffff;
-}
-
-:is(
-    .button-outline,
-    .theme-toggle,
-    .header-access-button,
-    .news-pick-btn,
-    .news-cancel-btn,
-    .copy-btn,
-    .mobile-quick-call
-):is(:hover, :focus-visible) {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: #ffffff;
-    color: #ffffff;
-    transform: translateY(-1px);
-    outline: none;
-}
-
-/* контрастная кнопка на красном баннере кабинета */
-.button-light {
-    background: #141414;
-    border: 1px solid #141414;
-    color: #ffffff;
-}
-
-.button-light:is(:hover, :focus-visible) {
-    background: #242424;
-    border-color: #ffffff;
-    color: #ffffff;
-    transform: translateY(-1px);
-    outline: none;
-}
-
-/* кнопки удаления */
-:is(.news-delete-btn, .news-remove-image) {
-    background: rgba(224, 22, 37, 0.14);
-    border: 1px solid rgba(224, 22, 37, 0.55);
-    color: #ffffff;
-}
-
-:is(.news-delete-btn, .news-remove-image):is(:hover, :focus-visible) {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-    outline: none;
-}
-
-/* светлая тема */
-body[data-theme="light"] :is(
-    .button-outline,
-    .theme-toggle,
-    .header-access-button,
-    .news-pick-btn,
-    .news-cancel-btn,
-    .copy-btn
-) {
-    background: #ffffff;
-    border-color: rgba(17, 17, 17, 0.28);
-    color: #111111;
-}
-
-body[data-theme="light"] :is(
-    .button-outline,
-    .theme-toggle,
-    .header-access-button,
-    .news-pick-btn,
-    .news-cancel-btn,
-    .copy-btn
-):is(:hover, :focus-visible) {
-    background: #141414;
-    border-color: #141414;
-    color: #ffffff;
-}
-
-body[data-theme="light"] :is(.news-delete-btn, .news-remove-image) {
-    background: #ffffff;
-    border-color: var(--red);
-    color: var(--red);
-}
-
-body[data-theme="light"] :is(.news-delete-btn, .news-remove-image):is(:hover, :focus-visible) {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-}
-
-body[data-theme="light"] :is(
-    .button-red,
-    .header-button,
-    .register-button,
-    .topbar-cabinet,
-    .news-add-trigger,
-    .cookie-notice button,
-    .mobile-quick-whatsapp
-) {
-    background: var(--red);
-    border-color: var(--red);
-    color: #ffffff;
-}
-
-body[data-theme="light"] :is(
-    .button-red,
-    .header-button,
-    .register-button,
-    .topbar-cabinet,
-    .news-add-trigger,
-    .cookie-notice button,
-    .mobile-quick-whatsapp
-):is(:hover, :focus-visible) {
-    background: var(--red-dark);
-    border-color: var(--red-dark);
-    color: #ffffff;
-}
-/* корректное скрытие по [hidden] */
-[hidden] {
-    display: none !important;
-}
-
-/* режимы версии для слабовидящих поверх темы */
-body.access-contrast-dark,
-body.access-contrast-dark :is(main, section, header, footer, nav, article, aside, div, p, span, a, li, h1, h2, h3, h4, dt, dd, label, button) {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-    border-color: #ffffff !important;
-}
-
-body.access-contrast-light,
-body.access-contrast-light :is(main, section, header, footer, nav, article, aside, div, p, span, a, li, h1, h2, h3, h4, dt, dd, label, button) {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    border-color: #000000 !important;
-}
-
-body.access-hide-images :is(img, video, iframe, .hero-image, .news-card-media) {
-    opacity: 0 !important;
-    visibility: hidden !important;
 }
