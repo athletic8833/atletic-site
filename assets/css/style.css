@@ -2738,11 +2738,6 @@ body[data-theme="light"] .news-modal-close {
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.top-bar > .container,
-.header > .container {
-    max-width: 1140px;
-}
-
 .header-inner {
     min-height: 68px; /* было 92px */
 }
@@ -2757,4 +2752,57 @@ body[data-theme="light"] .news-modal-close {
 .register-button {
     min-height: 36px; /* было 42px */
     padding: 0 16px;
+}
+
+.top-bar > .container,
+.header > .container,
+.hero > .container {
+    max-width: 1140px;
+}
+
+.top-bar-inner,
+.header-inner {
+    padding-inline: 0;
+}
+
+.header .nav {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    gap: 14px;
+}
+
+.header .nav > a,
+.header .dropdown-toggle {
+    font-size: 12.5px;
+}
+
+.top-bar > .container,
+.header > .container {
+    width: auto;
+    max-width: calc(100% - 48px);
+    margin: 0 24px;
+}
+
+.header .nav {
+    gap: 10px;
+}
+
+.header .nav > a,
+.header .dropdown-toggle {
+    font-size: 12px;
+}
+```[cite: 3]
+
+После удаления `.header-inner` снова будет использовать базовые правила: `justify-content: space-between`, логотип слева, навигация по центру с нормальными отступами, кнопка «Связаться» справа, а все секции (включая `.hero` и `.top-bar`) выровняются по одной ширине `1240px`[cite: 3].
+
+Если на средних экранах (около 1280px) меню всё равно окажется тесноватым из-за длинного пункта «Сведения об образовательной деятельности», можно просто сократить отступ между ссылками или размер шрифта:
+
+```css
+.header .nav {
+    gap: 12px;
+}
+
+.header .nav > a,
+.header .dropdown-toggle {
+    font-size: 12.5px;
 }
