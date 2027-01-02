@@ -3044,3 +3044,37 @@ body[data-theme='light'] .news-page-btn.is-active {
     flex-direction: column;
     flex: 1 1 auto;
 }
+/* аварийный изолятор сетки новостей */
+#news .news-viewport {
+    overflow: hidden !important;
+    width: 100% !important;
+}
+
+#news .news-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+}
+
+#news .news-page {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+
+/* если вдруг карточки попали в трек напрямую без .news-page */
+#news .news-track > .news-card {
+    flex: 0 0 calc((100% - 40px) / 3) !important;
+    min-width: 0 !important;
+}
+
+#news .news-card-media img {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
