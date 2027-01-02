@@ -26,7 +26,7 @@
         <meta property="og:image:alt" content="Спортивный клуб «Атлетик», Ногинск | Богородск" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="АНО ФОСК «Атлетик» — спортивный клуб в Ногинске | Богородск" />
+        <meta name="twitter:title" content="АНО ФОСК «Атлетик» — спортивный клуб в Ногинске | Богородске" />
         <meta
             name="twitter:description"
             content="Физкультурно-оздоровительный спортивный клуб «Атлетик»: учебно-тренировочный процесс, спортивное развитие и новые достижения."
@@ -264,8 +264,28 @@
                         </button>
                     </div>
 
-                    <div class="news-viewport" id="news-viewport">
-                        <div class="news-track" id="news-list" aria-live="polite"></div>
+                    <div class="news-slider-wrap" id="news-slider-wrap">
+                        <button
+                            type="button"
+                            class="news-nav-btn"
+                            id="news-prev"
+                            aria-label="Предыдущая страница новостей"
+                            hidden
+                        >
+                            ←
+                        </button>
+                        <div class="news-viewport" id="news-viewport">
+                            <div class="news-track" id="news-list" aria-live="polite"></div>
+                        </div>
+                        <button
+                            type="button"
+                            class="news-nav-btn"
+                            id="news-next"
+                            aria-label="Следующая страница новостей"
+                            hidden
+                        >
+                            →
+                        </button>
                     </div>
                     <p class="news-empty" id="news-empty" hidden>Пока нет опубликованных новостей.</p>
                     <nav class="news-pagination" id="news-pagination" aria-label="Страницы новостей" hidden></nav>
