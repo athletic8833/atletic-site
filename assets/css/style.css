@@ -2855,3 +2855,67 @@ body[data-theme="light"] .news-add-trigger.button-red:focus-visible {
     border-color: var(--red-dark);
     color: #ffffff;
 }
+
+/* аккуратная зона загрузки фото для новостей */
+.news-dropzone {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.24);
+    background: #0d0d0d;
+    text-align: center;
+}
+
+.news-dropzone-empty[hidden],
+.news-preview[hidden],
+.news-preview img:not([src]),
+.news-preview img[src=""] {
+    display: none;
+}
+
+.news-dropzone-empty {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+}
+
+.news-pick-btn {
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: 10px;
+    margin-top: 6px;
+}
+
+.news-preview {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    width: 100%;
+}
+
+.news-preview img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.news-remove-image {
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+body[data-theme="light"] .news-dropzone {
+    background: #f6f6f6;
+    border-color: rgba(17, 17, 17, 0.25);
+}
+
+body[data-theme="light"] .news-dropzone-empty strong {
+    color: #111111;
+}
+
+body[data-theme="light"] .news-dropzone-empty small {
+    color: #555555;
+}
