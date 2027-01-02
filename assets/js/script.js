@@ -1118,3 +1118,165 @@
         renderSession(res.data ? res.data.session : null);
     });
 })();
+(function () {
+    'use strict';
+
+    var THEME_KEY = 'athletic_theme';
+    var ACCESS_KEY = 'athletic_access';
+
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeMeta = document.getElementById('site-theme-color');
+    var accessToggle = document.getElementById('accessibility-toggle');
+    var accessPanel = document.getElementById('accessibility-panel');
+    var accessButtons = accessPanel ? accessPanel.querySelectorAll('[data-access]') : [];
+
+    var ACCESS_CLASSES = [
+        'access-font-large',
+        'access-hide-images',
+        'access-contrast-dark',
+        'access-contrast-light'
+    ];
+
+    function readStorage(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+        var isLight = theme === 'light';
+        if (isLight) {
+            document.body.setAttribute('data-theme', 'light');
+        } else {
+            document.body.removeAttribute('data-theme');
+        }
+
+        if (themeMeta) {
+            themeMeta.setAttribute('content', isLight ? '#ffffff' : '#080808');
+        }
+
+        if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', String(isLight));
+            themeBtn.setAttribute('aria-label', isLight ? 'Включить тёмную тему' : 'Включить светлую тему');
+            var label = themeBtn.querySelector('.theme-toggle-label');
+            var icon = themeBtn.querySelector('.theme-toggle-icon');
+            if (label) label.textContent = isLight ? 'Тёмная тема' : 'Светлая тема';
+            if (icon) icon.textContent = isLight ? '☀' : '☾';
+        }
+    }
+
+    function loadAccessState() {
+        var raw = readStorage(ACCESS_KEY);
+        if (!raw) return {};
+        try {
+            var parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function applyAccessState(state) {
+        // взаимно исключающие режимы контрастности
+        var hasDark = Boolean(state['contrast-dark']);
+        var hasLight = Boolean(state['contrast-light']);
+        if (hasDark && hasLight) {
+            hasLight = false;
+            state['contrast-light'] = false;
+        }
+
+        document.body.classList.toggle('access-font-large', Boolean(state['font-large']));
+        document.body.classList.toggle('access-hide-images', Boolean(state['hide-images']));
+        document.body.classList.toggle('access-contrast-dark', hasDark);
+        document.body.classList.toggle('access-contrast-light', hasLight);
+
+        accessButtons.forEach(function (btn) {
+            var mode = btn.getAttribute('data-access');
+            if (mode === 'reset') return;
+            btn.setAttribute('aria-pressed', String(Boolean(state[mode])));
+        });
+
+        writeStorage(ACCESS_KEY, JSON.stringify(state));
+    }
+
+    function setPanelOpen(open) {
+        if (!accessPanel || !accessToggle) return;
+        accessPanel.hidden = !open;
+        accessPanel.setAttribute('aria-hidden', String(!open));
+        accessPanel.classList.toggle('active', open);
+        accessToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    // начальное состояние темы
+    var savedTheme = readStorage(THEME_KEY);
+    applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+            var next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            writeStorage(THEME_KEY, next);
+            applyTheme(next);
+        });
+    }
+
+    // начальное состояние версии для слабовидящих
+    var accessState = loadAccessState();
+    applyAccessState(accessState);
+
+    if (accessToggle && accessPanel) {
+        accessToggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var isOpen = accessToggle.getAttribute('aria-expanded') === 'true';
+            setPanelOpen(!isOpen);
+        });
+
+        accessButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var mode = btn.getAttribute('data-access');
+                if (mode === 'reset') {
+                    accessState = {};
+                    ACCESS_CLASSES.forEach(function (cls) {
+                        document.body.classList.remove(cls);
+                    });
+                    applyAccessState(accessState);
+                    return;
+                }
+
+                accessState[mode] = !accessState[mode];
+                if (mode === 'contrast-dark' && accessState[mode]) {
+                    accessState['contrast-light'] = false;
+                    applyTheme('dark');
+                    writeStorage(THEME_KEY, 'dark');
+                }
+                if (mode === 'contrast-light' && accessState[mode]) {
+                    accessState['contrast-dark'] = false;
+                    applyTheme('light');
+                    writeStorage(THEME_KEY, 'light');
+                }
+                applyAccessState(accessState);
+            });
+        });
+
+        document.addEventListener('click', function (event) {
+            if (accessPanel.hidden) return;
+            if (!accessPanel.contains(event.target) && !accessToggle.contains(event.target)) {
+                setPanelOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !accessPanel.hidden) {
+                setPanelOpen(false);
+                accessToggle.focus();
+            }
+        });
+    }
+})();
