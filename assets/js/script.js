@@ -1673,12 +1673,14 @@
         });
     })();
     // модальное окно, лента новостей и пагинация по 3 карточки
+    // модальное окно, лента новостей и горизонтальная пагинация по 3 карточки
     (function initNewsModule() {
         var NEWS_PER_PAGE = 3;
 
         var openBtn = document.getElementById('news-open-modal');
         var modal = document.getElementById('news-modal');
         var form = document.getElementById('news-form');
+        var viewportEl = document.getElementById('news-viewport');
         var listEl = document.getElementById('news-list');
         var emptyEl = document.getElementById('news-empty');
         var paginationEl = document.getElementById('news-pagination');
@@ -1700,6 +1702,11 @@
         var selectedFile = null;
         var currentPreviewUrl = '';
         var currentPage = 1;
+        var totalPagesCount = 1;
+
+        var dragStartX = 0;
+        var dragDeltaX = 0;
+        var isDragging = false;
 
         function formatDate(isoDate) {
             if (!isoDate) return '';
@@ -1768,8 +1775,36 @@
             if (previewBox) previewBox.hidden = false;
         }
 
-        function renderPagination(totalPages) {
+        function setTrackOffset(pageIndex, extraPx) {
+            if (!listEl) return;
+            var basePercent = -pageIndex * 100;
+            if (extraPx) {
+                listEl.style.transform = 'translate3d(calc(' + basePercent + '% + ' + extraPx + 'px), 0, 0)';
+            } else {
+                listEl.style.transform = 'translate3d(' + basePercent + '%, 0, 0)';
+            }
+        }
+
+        function buildPageList(current, total) {
+            if (total <= 9) {
+                var arr = [];
+                for (var i = 1; i <= total; i += 1) arr.push(i);
+                return arr;
+            }
+            var pages = [1];
+            var start = Math.max(2, current - 1);
+            var end = Math.min(total - 1, current + 1);
+            if (start > 2) pages.push('dots');
+            for (var p = start; p <= end; p += 1) pages.push(p);
+            if (end < total - 1) pages.push('dots');
+            pages.push(total);
+            return pages;
+        }
+
+        function renderPagination(totalPages, totalItems) {
             if (!paginationEl) return;
+            totalPagesCount = totalPages;
+
             if (totalPages <= 1) {
                 paginationEl.innerHTML = '';
                 paginationEl.hidden = true;
@@ -1785,20 +1820,24 @@
                     ' aria-label="Предыдущая страница">←</button>'
             );
 
-            for (var p = 1; p <= totalPages; p += 1) {
-                var isCurrent = p === currentPage;
+            buildPageList(currentPage, totalPages).forEach(function (entry) {
+                if (entry === 'dots') {
+                    buttonsHtml.push('<span class="news-page-dots" aria-hidden="true">…</span>');
+                    return;
+                }
+                var isCurrent = entry === currentPage;
                 buttonsHtml.push(
                     '<button type="button" class="news-page-btn' +
                         (isCurrent ? ' is-active' : '') +
                         '" data-news-page="' +
-                        p +
+                        entry +
                         '"' +
                         (isCurrent ? ' aria-current="page"' : '') +
                         '>' +
-                        p +
+                        entry +
                         '</button>'
                 );
-            }
+            });
 
             buttonsHtml.push(
                 '<button type="button" class="news-page-btn" data-news-page="' +
@@ -1808,8 +1847,52 @@
                     ' aria-label="Следующая страница">→</button>'
             );
 
+            buttonsHtml.push(
+                '<div class="news-page-counter">Страница ' +
+                    currentPage +
+                    ' из ' +
+                    totalPages +
+                    ' · Всего новостей: ' +
+                    totalItems +
+                    '</div>'
+            );
+
             paginationEl.innerHTML = buttonsHtml.join('');
             paginationEl.hidden = false;
+        }
+
+        function renderCardHtml(item) {
+            var mediaHtml = item.image
+                ? '<div class="news-card-media"><img src="' +
+                  escapeHtml(item.image) +
+                  '" alt="' +
+                  escapeHtml(item.title) +
+                  '" loading="lazy" /></div>'
+                : '';
+
+            return (
+                '<article class="news-card" data-news-id="' +
+                escapeHtml(item.id) +
+                '">' +
+                mediaHtml +
+                '<div class="news-card-body">' +
+                '<div class="news-card-meta">' +
+                '<span class="news-card-date">' +
+                escapeHtml(formatDate(item.date)) +
+                '</span>' +
+                '<button type="button" class="news-delete-btn" data-news-delete="' +
+                escapeHtml(item.id) +
+                '">Удалить</button>' +
+                '</div>' +
+                '<h3>' +
+                escapeHtml(item.title) +
+                '</h3>' +
+                '<p>' +
+                escapeHtml(item.text) +
+                '</p>' +
+                '</div>' +
+                '</article>'
+            );
         }
 
         function renderNews() {
@@ -1818,9 +1901,11 @@
 
             if (!items.length) {
                 currentPage = 1;
+                totalPagesCount = 1;
                 listEl.innerHTML = '';
+                listEl.style.transform = 'translate3d(0, 0, 0)';
                 if (emptyEl) emptyEl.hidden = false;
-                renderPagination(0);
+                renderPagination(0, 0);
                 return;
             }
 
@@ -1830,46 +1915,21 @@
             if (currentPage > totalPages) currentPage = totalPages;
             if (currentPage < 1) currentPage = 1;
 
-            var start = (currentPage - 1) * NEWS_PER_PAGE;
-            var pageItems = items.slice(start, start + NEWS_PER_PAGE);
-
-            listEl.innerHTML = pageItems
-                .map(function (item) {
-                    var mediaHtml = item.image
-                        ? '<div class="news-card-media"><img src="' +
-                          escapeHtml(item.image) +
-                          '" alt="' +
-                          escapeHtml(item.title) +
-                          '" loading="lazy" /></div>'
-                        : '';
-
-                    return (
-                        '<article class="news-card" data-news-id="' +
-                        escapeHtml(item.id) +
+            var pagesHtml = [];
+            for (var p = 0; p < totalPages; p += 1) {
+                var slice = items.slice(p * NEWS_PER_PAGE, p * NEWS_PER_PAGE + NEWS_PER_PAGE);
+                pagesHtml.push(
+                    '<div class="news-page" data-page-index="' +
+                        (p + 1) +
                         '">' +
-                        mediaHtml +
-                        '<div class="news-card-body">' +
-                        '<div class="news-card-meta">' +
-                        '<span class="news-card-date">' +
-                        escapeHtml(formatDate(item.date)) +
-                        '</span>' +
-                        '<button type="button" class="news-delete-btn" data-news-delete="' +
-                        escapeHtml(item.id) +
-                        '">Удалить</button>' +
-                        '</div>' +
-                        '<h3>' +
-                        escapeHtml(item.title) +
-                        '</h3>' +
-                        '<p>' +
-                        escapeHtml(item.text) +
-                        '</p>' +
-                        '</div>' +
-                        '</article>'
-                    );
-                })
-                .join('');
+                        slice.map(renderCardHtml).join('') +
+                        '</div>'
+                );
+            }
 
-            renderPagination(totalPages);
+            listEl.innerHTML = pagesHtml.join('');
+            setTrackOffset(currentPage - 1, 0);
+            renderPagination(totalPages, items.length);
         }
 
         function openModal() {
@@ -1978,6 +2038,39 @@
             });
         }
 
+        if (viewportEl && listEl) {
+            viewportEl.addEventListener('pointerdown', function (event) {
+                if (event.target.closest('button')) return;
+                if (totalPagesCount <= 1) return;
+                isDragging = true;
+                dragStartX = event.clientX;
+                dragDeltaX = 0;
+                listEl.classList.add('is-dragging');
+            });
+
+            window.addEventListener('pointermove', function (event) {
+                if (!isDragging) return;
+                dragDeltaX = event.clientX - dragStartX;
+                setTrackOffset(currentPage - 1, dragDeltaX);
+            });
+
+            window.addEventListener('pointerup', function () {
+                if (!isDragging) return;
+                isDragging = false;
+                listEl.classList.remove('is-dragging');
+
+                var threshold = Math.min(90, (viewportEl.clientWidth || 300) * 0.18);
+                if (dragDeltaX < -threshold && currentPage < totalPagesCount) {
+                    currentPage += 1;
+                } else if (dragDeltaX > threshold && currentPage > 1) {
+                    currentPage -= 1;
+                }
+                dragDeltaX = 0;
+                setTrackOffset(currentPage - 1, 0);
+                renderPagination(totalPagesCount, loadNews().length);
+            });
+        }
+
         if (paginationEl) {
             paginationEl.addEventListener('click', function (event) {
                 var pageBtn = event.target.closest('[data-news-page]');
@@ -1985,8 +2078,8 @@
                 var targetPage = Number(pageBtn.getAttribute('data-news-page'));
                 if (!targetPage || targetPage === currentPage) return;
                 currentPage = targetPage;
-                renderNews();
-                listEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                setTrackOffset(currentPage - 1, 0);
+                renderPagination(totalPagesCount, loadNews().length);
             });
         }
 
