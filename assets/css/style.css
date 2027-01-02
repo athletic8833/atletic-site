@@ -3257,3 +3257,27 @@ body[data-theme="light"] :is(
     border-color: var(--red-dark);
     color: #ffffff;
 }
+/* корректное скрытие по [hidden] */
+[hidden] {
+    display: none !important;
+}
+
+/* режимы версии для слабовидящих поверх темы */
+body.access-contrast-dark,
+body.access-contrast-dark :is(main, section, header, footer, nav, article, aside, div, p, span, a, li, h1, h2, h3, h4, dt, dd, label, button) {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+body.access-contrast-light,
+body.access-contrast-light :is(main, section, header, footer, nav, article, aside, div, p, span, a, li, h1, h2, h3, h4, dt, dd, label, button) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+body.access-hide-images :is(img, video, iframe, .hero-image, .news-card-media) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
