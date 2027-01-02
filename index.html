@@ -169,7 +169,7 @@
         </header>
 
         <main>
-            <!-- ГЛАВНЫЙ ЭКРАН -->
+            <!-- главный экран -->
             <section class="hero">
                 <div class="hero-bg"></div>
                 <div class="container hero-content">
@@ -208,7 +208,7 @@
                 />
             </section>
 
-            <!-- БЕГУЩАЯ СТРОКА -->
+            <!-- бегущая строка -->
             <div class="ticker">
                 <div class="ticker-track">
                     <div class="ticker-group">
@@ -250,7 +250,7 @@
                 </div>
             </div>
 
-            <!-- НОВОСТИ КЛУБА -->
+            <!-- новости клуба -->
             <section class="section news-section" id="news">
                 <div class="container">
                     <div class="section-top news-header-row">
@@ -266,10 +266,11 @@
 
                     <div class="news-grid" id="news-list" aria-live="polite"></div>
                     <p class="news-empty" id="news-empty" hidden>Пока нет опубликованных новостей.</p>
+                    <nav class="news-pagination" id="news-pagination" aria-label="Страницы новостей" hidden></nav>
                 </div>
             </section>
 
-            <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ НОВОСТИ -->
+            <!-- модальное окно добавления новости -->
             <div class="news-modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" hidden>
                 <div class="news-modal-backdrop" data-news-close></div>
                 <div class="news-modal-dialog">
@@ -328,7 +329,7 @@
                 </div>
             </div>
 
-            <!-- О КЛУБЕ -->
+            <!-- о клубе -->
             <section class="section about" id="about">
                 <div class="container about-grid">
                     <div class="about-media">
@@ -372,7 +373,7 @@
                 </div>
             </section>
 
-            <!-- НАПРАВЛЕНИЯ -->
+            <!-- направления -->
             <section class="section directions" id="directions">
                 <div class="container">
                     <div class="section-top">
@@ -413,7 +414,7 @@
                 </div>
             </section>
 
-            <!-- НАШ ЗАЛ -->
+            <!-- наш зал -->
             <section class="section gym-gallery" id="gallery">
                 <div class="container">
                     <div class="section-top">
@@ -441,7 +442,7 @@
                 </div>
             </section>
 
-            <!-- СПОРТ ДЛЯ ДЕТЕЙ -->
+            <!-- спорт для детей -->
             <section class="section children-section">
                 <div class="container children-grid">
                     <div class="children-content">
@@ -462,7 +463,7 @@
                 </div>
             </section>
 
-            <!-- ПРИНЦИПЫ -->
+            <!-- принципы -->
             <section class="section values">
                 <div class="container">
                     <div class="section-label">06 — НАШИ ПРИНЦИПЫ</div>
@@ -496,7 +497,7 @@
                 </div>
             </section>
 
-            <!-- ПАРТНЁРЫ -->
+            <!-- партнёры -->
             <section class="section partners-section" id="partners">
                 <div class="container">
                     <div class="section-top">
@@ -537,7 +538,7 @@
                 </div>
             </section>
 
-            <!-- РЕКВИЗИТЫ И ПОДДЕРЖКА КЛУБА -->
+            <!-- реквизиты и поддержка клуба -->
             <section class="section support-section" id="support">
                 <div class="container">
                     <div class="section-label">08 — ПОДДЕРЖКА КЛУБА</div>
@@ -616,7 +617,7 @@
                 </div>
             </section>
 
-            <!-- СВЕДЕНИЯ ОБ ОБРАЗОВАТЕЛЬНОЙ ОРГАНИЗАЦИИ -->
+            <!-- сведения об образовательной организации -->
             <section class="section documents" id="documents">
                 <div class="container">
                     <div class="section-label">09 — ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ</div>
@@ -675,7 +676,7 @@
                 </div>
             </section>
 
-            <!-- ЛИЧНЫЙ КАБИНЕТ -->
+            <!-- личный кабинет -->
             <section class="section cabinet">
                 <div class="container cabinet-inner">
                     <div>
@@ -693,7 +694,7 @@
                 </div>
             </section>
 
-            <!-- КОНТАКТЫ И КАРТА -->
+            <!-- контакты и карта -->
             <section class="section contacts-section" id="contacts">
                 <div class="container">
                     <div class="section-label">11 — КАК НАС НАЙТИ</div>
@@ -767,7 +768,7 @@
             </section>
         </main>
 
-        <!-- ПОДВАЛ -->
+        <!-- подвал -->
         <footer class="footer" id="footer">
             <div class="container">
                 <div class="footer-main">
@@ -832,7 +833,7 @@
             </div>
         </footer>
 
-        <!-- БЫСТРАЯ СВЯЗЬ НА МОБИЛЬНЫХ -->
+        <!-- быстрая связь на мобильных -->
         <div class="mobile-quick-bar" aria-label="Быстрая связь">
             <a class="mobile-quick-call" href="tel:+79199938833">
                 <span aria-hidden="true">☎</span> Позвонить
@@ -847,7 +848,7 @@
             </a>
         </div>
 
-        <!-- УВЕДОМЛЕНИЕ О ФАЙЛАХ COOKIE -->
+        <!-- уведомление о файлах cookie -->
         <div
             class="cookie-notice"
             id="cookie-notice"
@@ -865,6 +866,12 @@
 
         <script>
             (function () {
+                var yearEl = document.getElementById('current-year');
+                if (yearEl) {
+                    var nowYear = new Date().getFullYear();
+                    if (nowYear > 2024) yearEl.textContent = '2024–' + nowYear;
+                }
+
                 var KEY = 'athletic_cookie_consent';
                 var box = document.getElementById('cookie-notice');
                 var btn = document.getElementById('cookie-accept');
