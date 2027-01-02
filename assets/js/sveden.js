@@ -1,14 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const nav = document.getElementById('main-nav');
-    const menuButton = document.querySelector('.mobile-menu-toggle');
-    if (nav && menuButton) {
-        menuButton.addEventListener('click', function () {
-            const isOpen = nav.classList.toggle('menu-open');
-            menuButton.setAttribute('aria-expanded', String(isOpen));
-            menuButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-        });
-    }
-
     document.querySelectorAll('.sveden-menu a').forEach(function (link) {
         const current = link.getAttribute('href');
         if (current && location.pathname.endsWith('/' + current)) {
